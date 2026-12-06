@@ -1,0 +1,615 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=teal!70!black,urlcolor=blue!65!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\code}[1]{{\footnotesize\texttt{\detokenize{#1}}}}
+
+\title{\bfseries Exact Quantum Channel Discrimination Geometry:\\
+Arbitrary-Prior Amplitude-Damping Phase Transitions,\\
+Real-vs.-Complex-vs.-Entangled Covariant Hierarchies,\\
+Odd-Subset Multi-Copy Rigidity, Pauli Ceilings, and Unambiguous Separations}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Distinguishing two quantum channels $\Phi_1, \Phi_2 : \mathcal{L}(\CC^d) \to \mathcal{L}(\CC^{d'})$ lies at the heart of quantum metrology, quantum illumination, and fault-tolerant benchmarking, yet exact non-asymptotic closed formulas across arbitrary prior probabilities, high dimensions, parallel multi-copy protocols, and unambiguous strategies remain scarce because both the diamond norm $\|\cdot\|_\diamond$ and the unassisted $1 \to 1$ norm $\|\cdot\|_{1 \to 1}$ require global matrix optimizations. We establish five exact all-$d$, all-$N$, all-prior structural theorems unifying Helstrom, real-probe, complex-probe, entangled-ancilla, multi-copy, unambiguous, and Quantum Chernoff channel discrimination. First, for $d$-dimensional multilevel amplitude-damping channels $\mathcal{A}_{\gamma_1}^{(d)}, \mathcal{A}_{\gamma_2}^{(d)}$ ($0 \le \gamma_1 < \gamma_2 \le 1$, $a_i := \sqrt{1 - \gamma_i}$) with arbitrary prior $q \in (0, 1)$, we prove exact primal--dual Watrous semidefinite programming (SDP) closure across all $d \ge 2$ via a universal determinant factorization $\det M(p) = -p(1-p)q(1-q)(a_1 - a_2)^2 \le 0$ and Cauchy--Lagrange perfect-square collapse, yielding $\|q\mathcal{A}_{\gamma_1}^{(d)} - (1-q)\mathcal{A}_{\gamma_2}^{(d)}\|_\diamond = (N_\sigma^2 + q(1-q)(a_1 - a_2)^2)/|L_\sigma|$ in the interior entangled phase, strict blind-guessing breakthrough whenever $c_{10} c_{11} > 0$, exact $C^1$-smooth second-derivative jumps $4(a_1 - a_2)$ and $8\sqrt{2}(a_1 - a_2)$ at equal priors, and the universal entanglement-advantage ratio ceiling $\Gamma_{\mathrm{EA}} \le 2/\sqrt{3}$ attained uniquely along $\sqrt{1-\gamma_1} + \sqrt{1-\gamma_2} = 1/2$ (Theorem~\ref{thm:ad} and Corollary~\ref{cor:ad-equal}). Second, for every $O(d)$-covariant linear combination $\Delta = c_0\mathcal{I}_d + c_-\mathcal{W}_d^- + c_+\mathcal{W}_d^+$ ($d \ge 2$, arbitrary prior $q \in (0, 1)$), we close $\|\Delta\|_\diamond$ via $O(d)$-irreducibility and prove the Universal Real-vs.-Imaginary Probe Dichotomy ($|\langle\psi^*|\psi\rangle|^* \in \{0, 1\}$), uncovering for $\mathcal{I}_d$ vs.\ $\mathcal{W}_d^+$ the exact three-tier hierarchy $\frac{2(d-1)}{d+1} < \frac{2d}{d+1} \le \frac{2(d-1)(d+2)}{d(d+1)}$ with a $2\times$ imaginarity boost and zero entanglement gap at $d = 2$ and an entanglement gap peaking at $1/5$ for $d \in \{4, 5\}$ (Theorem~\ref{thm:covariant} and Corollary~\ref{cor:three-tier}). Third, via a three-line odd-subset global-transpose positivity identity $\bigl[(d+1)^N \mathcal{W}_d^{+\otimes N}(\rho) - (d-1)^N \mathcal{W}_d^{-\otimes N}(\rho)\bigr]^{T^{\otimes N}} = 2\sum_{|S|\text{ odd}} \rho_S \otimes I_{S^c} \ge 0$, we prove $\|q(\mathcal{W}_d^-)^{\otimes N} - (1-q)(\mathcal{W}_d^+)^{\otimes N}\|_{1 \to 1} = \max(|1 - 2q|, 1 - 2(1-q)((d-1)/(d+1))^N)$ for all $d \ge 2$, $N \ge 1$, and $q \in (0, 1)$---demonstrating zero multipartite input-entanglement advantage without ancilla and an exact blind-guessing collapse threshold $q_c(d, N)$ (Theorem~\ref{thm:multicopy}). Fourth, we prove the universal sharp qubit Pauli ceiling $\Gamma_{\mathrm{EA}}(\Phi_{\vec{p}}, \Phi_{\vec{q}}) \le 3/2$ and realize $\mathcal{W}_{2^n}^\pm$ as exact symplectic-bent $n$-qubit Pauli channels achieving $\Gamma_{\mathrm{EA}} = (2^n + 1)/2$ (Theorem~\ref{thm:pauli}). Fifth, we establish exact all-$d$ unambiguous discrimination and Quantum Chernoff separations across Werner--Holevo (where the unambiguous boost $d + 1$ doubles the Helstrom boost), covariant, depolarizing, and amplitude-damping channels (Theorem~\ref{thm:ucd}). All $25$ core algebraic, quadratic-closure, parity, and extremal inequalities are formally proved in standalone zero-Mathlib Lean~4.36.0 (zero \texttt{sorry}) alongside an AST-audited zero-float SymPy matrix verification suite.
+\end{abstract}
+
+\section{Introduction and Preliminaries}\label{sec:intro}
+
+In minimum-error (Helstrom) discrimination between two completely positive trace-preserving (CPTP) maps $\Phi_1, \Phi_2 : \mathcal{L}(\CC^d) \to \mathcal{L}(\CC^{d'})$ occurring with prior probabilities $q \in (0, 1)$ and $1 - q$, the optimal success probabilities without and with an arbitrary ancillary reference system $R$ are governed by the induced $1 \to 1$ norm and the diamond (completely bounded trace) norm~\cite{Kitaev1997,Watrous2005,Sacchi2005,PianiWatrous2009}:
+\begin{align}
+p_{\mathrm{un}}^{\mathrm{succ}}(q; \Phi_1, \Phi_2) &= \frac{1 + \|\Delta_q\|_{1 \to 1}}{2}, \qquad
+\|\Delta_q\|_{1 \to 1} := \max_{\rho \in \mathcal{D}(\CC^d)}\, \|\Delta_q(\rho)\|_1, \label{eq:def-1to1}\\
+p_{\mathrm{EA}}^{\mathrm{succ}}(q; \Phi_1, \Phi_2) &= \frac{1 + \|\Delta_q\|_\diamond}{2}, \qquad
+\|\Delta_q\|_\diamond := \sup_{d_R \ge 1}\max_{\rho_{RA} \in \mathcal{D}(\CC^{d_R} \otimes \CC^d)}\, \|(\id_R \otimes \Delta_q)(\rho_{RA})\|_1, \label{eq:def-diamond}
+\end{align}
+where $\Delta_q := q\Phi_1 - (1 - q)\Phi_2$ is Hermitian-preserving with $\Tr(\Delta_q(\rho)) = 2q - 1$, and $\|X\|_1 := \Tr\sqrt{X^\dagger X}$. We also distinguish real-state probes $\|\Delta_q\|_{1 \to 1}^{\RR} := \max_{\rho = \rho^T \in \mathcal{D}(\CC^d)}\|\Delta_q(\rho)\|_1$ from general complex probes $\|\Delta_q\|_{1 \to 1}^{\CC} \equiv \|\Delta_q\|_{1 \to 1}$, and define the entanglement-advantage ratio $\Gamma_{\mathrm{EA}}(\Phi_1, \Phi_2) := \|\Phi_1 - \Phi_2\|_\diamond / \|\Phi_1 - \Phi_2\|_{1 \to 1}$ whenever $\Phi_1 \neq \Phi_2$.
+
+By Watrous's SDP duality~\cite{Watrous2009,Watrous2018}, writing $J(\Delta) := \sum_{i,j=0}^{d-1} \ket{i}\bra{j} \otimes \Delta(\ket{i}\bra{j})$ for the unnormalized Choi operator on $\CC^d \otimes \CC^{d'}$, any Hermitian-preserving linear map $\Delta$ satisfies
+\begin{equation}\label{eq:watrous-sdp}
+\|\Delta\|_\diamond = \min\Bigl\{\lambda_0 + \lambda_1 : Y_0, Y_1 \ge 0,\ Y_0 - Y_1 = J(\Delta),\ \Tr_B(Y_0) \le \lambda_0 I_d,\ \Tr_B(Y_1) \le \lambda_1 I_d\Bigr\}.
+\end{equation}
+Any feasible pair $(Y_0, Y_1)$ in~\eqref{eq:watrous-sdp} gives an unconditional upper bound on $\|\Delta\|_\diamond$ across \emph{all} ancilla dimensions $d_R \ge 1$. For equal-prior unambiguous channel discrimination (UCD)~\cite{Chefles1998,WangYing2006}, a probe state $\rho$ and three-outcome POVM $\{E_1, E_2, E_?\}$ satisfying $\Tr(E_1 \Phi_2(\rho)) = \Tr(E_2 \Phi_1(\rho)) = 0$ achieve success probability $P_{\mathrm{UD}} = \frac{1}{2}\bigl(\Tr(E_1\Phi_1(\rho)) + \Tr(E_2\Phi_2(\rho))\bigr)$, maximized over product probes ($P_{\mathrm{UD}}^{\mathrm{un}}$) or entangled probes ($P_{\mathrm{UD}}^{\mathrm{EA}}$). In the asymptotic multi-copy regime, the symmetric error exponent for identical product probes is the Quantum Chernoff exponent $\xi_Q(\rho_1, \rho_2) := -\ln \min_{s \in [0, 1]} \Tr(\rho_1^s \rho_2^{1-s})$~\cite{Audenaert2007,Pirandola2019}.
+
+Foundational studies established the diamond-norm SDP~\cite{Kitaev1997,Watrous2005,Watrous2009}, identified the single-shot Werner--Holevo entanglement boost $(d+1)/2$~\cite{Sacchi2005,PianiWatrous2009}, analyzed adaptive and multi-shot protocols~\cite{Duan2009,Harrow2010,Pirandola2019,KatariyaWilde2021}, and studied equal-prior single- and two-shot qubit amplitude-damping discrimination~\cite{RexitiMancini2021}. Building on these foundations, we establish five unified all-$d$, all-$N$, all-prior exact geometric theorems summarized in Table~\ref{tab:summary}.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the five exact all-$d$, all-$N$, all-prior theorems established in Sections~\ref{sec:ad}--\ref{sec:ucd}.}
+\label{tab:summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.20cm}>{\raggedright\arraybackslash}p{4.85cm}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}p{3.75cm}@{}}
+\toprule
+\textbf{Result / Regime} & \textbf{Exact Closed Formula} & \textbf{Key Geometric Feature} & \textbf{Proof Mechanism} \\
+\midrule
+\textbf{Thm.~\ref{thm:ad}} Multilevel AD $\mathcal{A}_{\gamma_1}^{(d)}$ vs.\ $\mathcal{A}_{\gamma_2}^{(d)}$, all $q \in (0, 1)$ & $\|q\mathcal{A}_{\gamma_1}^{(d)} - (1-q)\mathcal{A}_{\gamma_2}^{(d)}\|_\diamond = \frac{N_\sigma^2 + q(1-q)(a_1-a_2)^2}{|L_\sigma|}$ (Phase~II) & Blind-guessing breakthrough ($c_{10}c_{11}>0$); $C^1$ jumps $4\delta, 8\sqrt{2}\delta$; $\Gamma_{\mathrm{EA}} \le \frac{2}{\sqrt{3}}$ & Universal $\det M \le 0$ + rank-2 Watrous SDP dual \\
+\textbf{Thm.~\ref{thm:covariant}} $O(d)$-covariant simplex $\Delta = c_0\mathcal{I}_d + c_-\mathcal{W}_d^- + c_+\mathcal{W}_d^+$ & $\|\mathcal{I}_d - \mathcal{W}_d^+\|_{1\to 1}^{\RR,\CC} = \frac{2(d-1)}{d+1}, \frac{2d}{d+1}$; $\|\cdot\|_\diamond = \frac{2(d-1)(d+2)}{d(d+1)}$ & Universal real/imag.\ dichotomy; $2\times$ imag.\ boost at $d=2$; gap peaks at $d\in\{4,5\}$ & $O(d)$-irreducibility + monotone 2D discriminant \\
+\textbf{Thm.~\ref{thm:multicopy}} All-$N$ parallel $(\mathcal{W}_d^-)^{\otimes N}$ vs.\ $(\mathcal{W}_d^+)^{\otimes N}$, all $q$ & $\|q(\mathcal{W}_d^-)^{\otimes N} - (1-q)(\mathcal{W}_d^+)^{\otimes N}\|_{1\to 1} = \max\bigl(|1-2q|,\, 1 - 2(1-q)(\frac{d-1}{d+1})^N\bigr)$ & Zero multipartite input-entanglement gain; blind-guessing collapse $q \le q_c(d, N)$ & Odd-subset global-transpose positivity $T^{\otimes N}$ \\
+\textbf{Thm.~\ref{thm:pauli}} Pauli \& Weyl--Heisenberg channels ($d = 2^n$) & Qubit $\|\Delta\|_{1\to 1} = \|\hat{\delta}\|_\infty$, $\Gamma_{\mathrm{EA}} \le \frac{3}{2}$; $n$-qubit bent $\mathcal{W}_{2^n}^\pm$: $\Gamma_{\mathrm{EA}} = \frac{2^n+1}{2}$ & Exact $\frac{3}{2}$ qubit ceiling; symplectic-bent realization beats depolarizing ($n \ge 2$) & Walsh--Hadamard vertex extremality + Pauli count \\
+\textbf{Thm.~\ref{thm:ucd}} All-$d$ UCD \& Quantum Chernoff exponents & $P_{\mathrm{UD}}^{\mathrm{EA}}/P_{\mathrm{UD}}^{\mathrm{un}} = d + 1$ ($\mathcal{W}_d^\pm$); $3$-tier UCD ($\mathcal{I}_d, \mathcal{W}_d^+$); $\frac{d+1}{d}$ ($\mathcal{I}_d, \mathcal{D}_p$) & Unambiguous boost doubles Helstrom boost; zero UCD gain for $\mathcal{A}_0$ vs.\ $\mathcal{A}_\gamma$ & Kernel-support POVMs + exact pure--mixed Chernoff \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Arbitrary-Prior Multilevel Amplitude-Damping Geometry}\label{sec:ad}
+
+For any dimension $d \ge 2$ and damping rate $\gamma \in [0, 1]$ (setting $a := \sqrt{1 - \gamma} \in [0, 1]$), define the $d$-level amplitude-damping channel $\mathcal{A}_\gamma^{(d)} : \mathcal{L}(\CC^d) \to \mathcal{L}(\CC^d)$ by the Kraus operators
+\begin{equation}\label{eq:def-ad}
+K_0(\gamma) := \ket{0}\bra{0} + a\sum_{i=1}^{d-1}\ket{i}\bra{i}, \qquad
+K_i(\gamma) := \sqrt{\gamma}\,\ket{0}\bra{i} \qquad (i = 1, \dots, d - 1),
+\end{equation}
+which models uniform spontaneous decay of $d - 1$ excited levels into the ground state $\ket{0}$ and reduces to the standard qubit amplitude-damping channel at $d = 2$~\cite{RexitiMancini2021}. Note that $\mathcal{A}_\gamma^{(d)}$ is $U(1) \times U(d-1)$-covariant: for any $U = 1 \oplus V$ with $V \in U(d-1)$, $\mathcal{A}_\gamma^{(d)}(U\rho U^\dagger) = U\mathcal{A}_\gamma^{(d)}(\rho)U^\dagger$.
+
+Given two decay rates $0 \le \gamma_1 < \gamma_2 \le 1$ (so $0 \le a_2 < a_1 \le 1$) and an arbitrary prior $q \in (0, 1)$, set $\Delta_q := q\mathcal{A}_{\gamma_1}^{(d)} - (1 - q)\mathcal{A}_{\gamma_2}^{(d)}$ and introduce the three fundamental parameters
+\begin{equation}\label{eq:ad-params}
+c_{10} := q\gamma_1 - (1 - q)\gamma_2, \qquad
+c_{11} := q(1 - \gamma_1) - (1 - q)(1 - \gamma_2), \qquad
+\mu := q a_1 - (1 - q) a_2,
+\end{equation}
+noting the exact conservation law $c_{10} + c_{11} = 2q - 1$ and the Cauchy--Lagrange identity
+\begin{equation}\label{eq:ad-cl}
+\mu^2 - (2q - 1)c_{11} = q(1 - q)(a_1 - a_2)^2 > 0, \qquad
+\mu^2 - c_{11}^2 = q(1 - q)(a_1 - a_2)^2 + c_{10} c_{11}.
+\end{equation}
+For $\sigma \in \{+1, -1\}$, define $u_1 := 1 + \sigma a_1$, $u_2 := 1 + \sigma a_2$, and the linear and quadratic moments
+\begin{equation}\label{eq:ad-NL}
+N_\sigma := q u_1 - (1 - q) u_2, \qquad
+L_\sigma := q u_1^2 - (1 - q) u_2^2.
+\end{equation}
+
+\begin{theorem}[All-$d$, Arbitrary-Prior Multilevel Amplitude-Damping Helstrom Geometry]\label{thm:ad}
+For every dimension $d \ge 2$, every pair $0 \le \gamma_1 < \gamma_2 \le 1$, and every prior $q \in (0, 1)$, both $\|\Delta_q\|_\diamond$ and $\|\Delta_q\|_{1 \to 1}$ are independent of $d$ and admit exact closed forms:
+\begin{enumerate}
+\item[(a)] \textbf{Exact Entanglement-Assisted Diamond Norm (Watrous SDP Closure):}
+  \begin{itemize}
+  \item \emph{Boundary Phase~I ($c_{10} c_{11} \le 0$ and $|\mu| \le |c_{11}|$):} The classical excited probe $\ket{1}$ is globally optimal ($p_{\mathrm{EA}}^* = 1$, zero entanglement advantage), and
+  \begin{equation}\label{eq:ad-ea-p1}
+  \|\Delta_q\|_\diamond = \|\Delta_q\|_{1 \to 1} = |c_{10}| + |c_{11}|.
+  \end{equation}
+  \item \emph{Interior Entangled Phase~II (otherwise: either $c_{10} c_{11} > 0$, or $c_{11} = 0$, or $|\mu| > |c_{11}|$):} Every optimal entangled probe has unique excited-subspace weight $p_{\mathrm{EA}}^* \in (0, 1)$. If $c_{10} = 0$, then $p_{\mathrm{EA}}^* = \frac{1}{2}$ and $\|\Delta_q\|_\diamond = |\mu|$; if $c_{10} \neq 0$, then $\mu \neq 0$, setting $\sigma := \operatorname{sgn}(c_{10}\mu) \in \{+1, -1\}$ yields $\operatorname{sgn}(L_\sigma) = \operatorname{sgn}(c_{10}) \neq 0$, $p_{\mathrm{EA}}^* = N_\sigma / L_\sigma \in (0, 1)$, and
+  \begin{equation}\label{eq:ad-ea-p2}
+  \|\Delta_q\|_\diamond = \frac{N_\sigma^2 + q(1 - q)(a_1 - a_2)^2}{|L_\sigma|}
+  = \operatorname{sgn}(c_{10})\left(\frac{2 N_\sigma^2}{L_\sigma} - (2q - 1)\right).
+  \end{equation}
+  \end{itemize}
+\item[(b)] \textbf{Exact Unassisted $1 \to 1$ Norm:}
+  \begin{equation}\label{eq:ad-un}
+  \|\Delta_q\|_{1 \to 1} = \begin{cases}
+  \sqrt{(2q - 1)^2 + \dfrac{q^2(1 - q)^2(a_1 - a_2)^4}{\mu^2 - c_{11}^2}}, & \text{if } 2(\mu^2 - c_{11}^2) > q(1 - q)(a_1 - a_2)^2,\\[12pt]
+  |c_{10}| + |c_{11}|, & \text{otherwise},
+  \end{cases}
+  \end{equation}
+  attained in the first branch by the coherent superposition $\sqrt{1 - p_{\mathrm{un}}^*}\ket{0} + \sqrt{p_{\mathrm{un}}^*}\ket{1}$ with $p_{\mathrm{un}}^* = \frac{q(1-q)(a_1-a_2)^2}{2(\mu^2 - c_{11}^2)} \in (0, 1)$, and in the second branch by $\ket{1}$.
+\item[(c)] \textbf{Universal Blind-Guessing Breakthrough:} Whenever $c_{10} c_{11} > 0$, both classical basis probes $\ket{0}$ and $\ket{1}$ collapse to trivial blind guessing ($\|\Delta_q(\ket{0}\bra{0})\|_1 = \|\Delta_q(\ket{1}\bra{1})\|_1 = |2q - 1|$), yet both coherent superpositions ($p_{\mathrm{un}}^* < \frac{1}{2}$) and entangled probes strictly surpass $|2q - 1|$, with strict entanglement advantage $\|\Delta_q\|_\diamond > \|\Delta_q\|_{1 \to 1} > |2q - 1|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a) --- Primal lower bound:} On any bipartite pure probe $\ket{\psi_p} = \sqrt{1-p}\ket{00} + \sqrt{p}\ket{11}$ ($p \in [0, 1]$), $(\id_d \otimes \Delta_q)(\ket{\psi_p}\bra{\psi_p})$ splits into the $1\times 1$ jump block $c_{10} p \ket{10}\bra{10}$ and the $2\times 2$ block $M(p) = \begin{psmallmatrix} (2q-1)(1-p) & \mu\sqrt{p(1-p)} \\ \mu\sqrt{p(1-p)} & c_{11} p \end{psmallmatrix}$ on $\operatorname{span}\{\ket{00}, \ket{11}\}$. By~\eqref{eq:ad-cl},
+\begin{equation}\label{eq:ad-det}
+\det M(p) = p(1 - p)\bigl((2q - 1)c_{11} - \mu^2\bigr) = -p(1 - p)\,q(1 - q)(a_1 - a_2)^2 \le 0
+\end{equation}
+identically for all $p \in [0, 1]$, so the two eigenvalues of $M(p)$ have opposite signs everywhere and $\|M(p)\|_1 = \sqrt{D(p)}$, where $D(p) := \bigl((2q-1)(1-p) - c_{11} p\bigr)^2 + 4\mu^2 p(1 - p) = A p^2 + B p + C$ with $C = (2q - 1)^2$, $A = L_{-1} L_{+1} = c_{10}^2 - 4q(1-q)(a_1 - a_2)^2$, and exact discriminant $B^2 - 4AC = 16 q(1-q)(a_1-a_2)^2 \mu^2 \ge 0$. Hence
+\[
+f_{\mathrm{EA}}(p) := \|(\id_d \otimes \Delta_q)(\ket{\psi_p}\bra{\psi_p})\|_1 = |c_{10}|p + \sqrt{D(p)}
+\]
+satisfies $f_{\mathrm{EA}}''(p) = \frac{2D''(p)D(p) - (D'(p))^2}{4 D(p)^{3/2}} = -\frac{4q(1-q)(a_1-a_2)^2\mu^2}{D(p)^{3/2}} \le 0$ and is globally concave on $[0, 1]$. Since $f_{\mathrm{EA}}(1) = |c_{10}| + |c_{11}| \ge |c_{10} + c_{11}| = |2q - 1| = f_{\mathrm{EA}}(0)$, the global maximum on $[0, 1]$ is never uniquely at $p = 0$ and lies strictly in $(0, 1)$ iff $\mu \neq 0$ and $f_{\mathrm{EA}}'(1^-) < 0$.
+
+Notice first that $c_{11} \le 0$ implies $q a_1^2 \le (1-q)a_2^2 < (1-q)a_1^2 \implies q < 1 - q$, whence $c_{10} = q\gamma_1 - (1-q)\gamma_2 < 0$ strictly (so the sign combination $c_{11} \le 0, c_{10} \ge 0$ cannot occur for $a_1 > a_2$). Evaluating $D'(1) = 2c_{11}(2q - 1 + c_{11}) - 4\mu^2$ gives:
+\begin{itemize}
+\item If $c_{11} = 0$: $D(1) = 0$ and $D'(1) = -4\mu^2 < 0$ (since $\mu^2 = q(1-q)(a_1 - a_2)^2 > 0$ by~\eqref{eq:ad-cl}), so $f_{\mathrm{EA}}'(1^-) = -\infty < 0$ (Phase~II).
+\item If $c_{10} c_{11} > 0$: $|c_{10}||c_{11}| + c_{11}(2q - 1 + c_{11}) - 2\mu^2 = 2\bigl((2q-1)c_{11} - \mu^2\bigr) = -2q(1-q)(a_1-a_2)^2 < 0$ and $\mu^2 > 0$ by~\eqref{eq:ad-cl}, so $f_{\mathrm{EA}}'(1^-) < 0$ strictly (Phase~II).
+\item If $c_{10} c_{11} \le 0$ with $c_{11} > 0$: $|c_{10}||c_{11}| + c_{11}(2q-1+c_{11}) - 2\mu^2 = 2(c_{11}^2 - \mu^2)$, so $f_{\mathrm{EA}}'(1^-) < 0 \iff |\mu| > |c_{11}|$.
+\end{itemize}
+In Phase~I ($c_{10} c_{11} \le 0, |\mu| \le |c_{11}|$), concavity gives $p_{\mathrm{EA}}^* = 1$ and $f_{\mathrm{EA}}(1) = |c_{10}| + |c_{11}|$. In Phase~II, if $c_{10} = 0$, then $c_{11} = 2q - 1 > 0$, $D(p) = (2q-1)^2(1-2p)^2 + 4\mu^2 p(1-p)$ is symmetric around $p = 1/2$, and $f_{\mathrm{EA}}(1/2) = |\mu|$. If $c_{10} \neq 0$, stationarity $2 A p^* + B = -2|c_{10}|\sqrt{D(p^*)}$ yields $(c_{10}^2 - A)(2Ap^* + B)^2 = c_{10}^2(B^2 - 4AC)$. Because $(c_{10}^2 - A)(B^2 - 4AC) = \bigl[8q(1-q)(a_1-a_2)^2\mu\bigr]^2$ is an exact perfect square, taking the negative root yields $\sqrt{D(p^*)} = |\mu|$ and $2Ap^* + B = -2|c_{10}||\mu|$. Factoring $A = L_{-1} L_{+1}$ cancels the opposite-sign factor $L_{-\sigma}$ and leaves $p_{\mathrm{EA}}^* = N_\sigma / L_\sigma \in (0, 1)$, where $\sigma = \operatorname{sgn}(c_{10}\mu)$. Using $c_{10} = 2N_\sigma - L_\sigma$, $\sigma\mu = N_\sigma - (2q-1)$, and the exact Cauchy--Lagrange identity $N_\sigma^2 - (2q-1)L_\sigma = q(1-q)(u_1 - u_2)^2 = q(1-q)(a_1 - a_2)^2$ gives~\eqref{eq:ad-ea-p2}.
+
+\emph{Part (a) --- Matching all-$d$ Watrous SDP dual:} Define $\ket{u} := \sum_{i=1}^{d-1}\ket{ii}$ and $P_{\mathrm{jump}} := \sum_{i=1}^{d-1}\ket{i,0}\bra{i,0}$ on $\CC^d \otimes \CC^d$. The unnormalized Choi operator of $\Delta_q$ is
+\[
+J(\Delta_q) = q(\ket{00} + a_1\ket{u})(\bra{00} + a_1\bra{u}) - (1-q)(\ket{00} + a_2\ket{u})(\bra{00} + a_2\bra{u}) + c_{10} P_{\mathrm{jump}}.
+\]
+For any $\ket{w} = \alpha\ket{00} + \beta\ket{u}$, $\Tr_B(\ket{w}\bra{w}) = \alpha^2\ket{0}\bra{0} + \beta^2\sum_{i=1}^{d-1}\ket{i}\bra{i}$ and $\Tr_B(P_{\mathrm{jump}}) = \sum_{i=1}^{d-1}\ket{i}\bra{i}$, independent of $d$:
+\begin{itemize}
+\item In \emph{Phase~I} ($c_{11} > 0, c_{10} \le 0, |\mu| \le c_{11}$): set $\beta_0 := \sqrt{c_{11}}$, $\alpha_0 := \mu/\sqrt{c_{11}}$, $\beta_1 := 0$, and $\alpha_1 := \sqrt{q(1-q)(a_1-a_2)^2 / c_{11}}$ (real by~\eqref{eq:ad-cl}), with $Y_0 := \ket{w_0}\bra{w_0} \ge 0$, $Y_1 := \ket{w_1}\bra{w_1} + (-c_{10})P_{\mathrm{jump}} \ge 0$. Then $Y_0 - Y_1 = J(\Delta_q)$, $\Tr_B(Y_0) = \operatorname{diag}(\mu^2/c_{11}, c_{11}, \dots, c_{11}) \le c_{11} I_d$, and $\Tr_B(Y_1) = \operatorname{diag}(\mu^2/c_{11} - (2q-1), -c_{10}, \dots, -c_{10}) \le (-c_{10})I_d$ (both inequalities reduce identically to $\mu^2 \le c_{11}^2$ since $c_{11} + c_{10} = 2q-1$), certifying $\|\Delta_q\|_\diamond \le c_{11} - c_{10} = |c_{10}| + |c_{11}|$.
+\item In \emph{Phase~II} with $c_{10} = 0$: set $\alpha_0 = \beta_0 = \sqrt{\frac{|\mu| + (2q-1)}{2}}$ and $\alpha_1 = -\beta_1 = \operatorname{sgn}(\mu)\sqrt{\frac{|\mu| - (2q-1)}{2}}$ (valid since $|\mu| > |2q-1| = c_{11}$), giving $\Tr_B(Y_0) = \frac{|\mu|+(2q-1)}{2}I_d$, $\Tr_B(Y_1) = \frac{|\mu|-(2q-1)}{2}I_d$, and $\lambda_0 + \lambda_1 = |\mu|$.
+\item In \emph{Phase~II} with $c_{10} < 0$ ($L_\sigma < 0$): set $\lambda_0 := \frac{q(1-q)(a_1-a_2)^2}{-L_\sigma} > 0$, $\lambda_1 := \frac{N_\sigma^2}{-L_\sigma} > 0$, $\alpha_0 := \sqrt{\lambda_0}$, $\beta_0 := -\sigma\alpha_0$, $\alpha_1 := \frac{N_\sigma}{\sqrt{-L_\sigma}}$ (noting $\alpha_1^2 = \lambda_1 = \lambda_0 - (2q-1)$), and $\beta_1 := \frac{\alpha_0\beta_0 - \mu}{\alpha_1}$ (which satisfies $\beta_1^2 = \lambda_0 - c_{11} = \lambda_1 + c_{10}$ identically by~\eqref{eq:ad-cl} and $N_\sigma^2 - (2q-1)L_\sigma = q(1-q)(a_1-a_2)^2$). Setting $Y_0 := \ket{w_0}\bra{w_0} \ge 0$ and $Y_1 := \ket{w_1}\bra{w_1} + (-c_{10})P_{\mathrm{jump}} \ge 0$ yields $Y_0 - Y_1 = J(\Delta_q)$, $\Tr_B(Y_0) = \lambda_0 I_d$, $\Tr_B(Y_1) = \lambda_1 I_d$, and $\lambda_0 + \lambda_1 = \frac{N_\sigma^2 + q(1-q)(a_1-a_2)^2}{-L_\sigma}$.
+\item In \emph{Phase~II} with $c_{10} > 0$ ($L_\sigma > 0$): symmetrically set $\lambda_0 := \frac{N_\sigma^2}{L_\sigma}$, $\lambda_1 := \frac{q(1-q)(a_1-a_2)^2}{L_\sigma}$, $\alpha_1 := \sqrt{\lambda_1}$, $\beta_1 := -\sigma\alpha_1$, $\alpha_0 := \frac{N_\sigma}{\sqrt{L_\sigma}}$, $\beta_0 := \frac{\alpha_1\beta_1 + \mu}{\alpha_0}$, $Y_0 := \ket{w_0}\bra{w_0} + c_{10} P_{\mathrm{jump}} \ge 0$, $Y_1 := \ket{w_1}\bra{w_1} \ge 0$, achieving $\Tr_B(Y_0) = \lambda_0 I_d$, $\Tr_B(Y_1) = \lambda_1 I_d$, and $\lambda_0 + \lambda_1 = \frac{N_\sigma^2 + q(1-q)(a_1-a_2)^2}{L_\sigma}$.
+\end{itemize}
+This closes~\eqref{eq:ad-ea-p1}--\eqref{eq:ad-ea-p2} across all $d \ge 2$ and all ancilla dimensions $d_R \ge 1$.
+
+\emph{Parts (b)--(c).} By $U(1) \times U(d-1)$ covariance and convexity of $\|\cdot\|_1$, $\|\Delta_q\|_{1 \to 1}$ is achieved on a pure state $\ket{\psi_p} = \sqrt{1-p}\ket{0} + \sqrt{p}\ket{1}$, where $\Delta_q(\ket{\psi_p}\bra{\psi_p})$ is a $2\times 2$ Hermitian matrix of trace $2q - 1$ with entries $u_{11} = c_{11} p$, $u_{00} = (2q - 1) - c_{11} p$, and $u_{01} = \mu\sqrt{p(1-p)}$. Its trace norm is $\max\bigl(|2q - 1|,\, \sqrt{D_u(p)}\bigr)$, where
+\[
+D_u(p) := \bigl((2q - 1) - 2c_{11} p\bigr)^2 + 4\mu^2 p(1 - p) = 4(c_{11}^2 - \mu^2) p^2 + 4q(1 - q)(a_1 - a_2)^2 p + (2q - 1)^2,
+\]
+using~\eqref{eq:ad-cl} for the linear coefficient $B_u = 4(\mu^2 - (2q-1)c_{11}) = 4q(1-q)(a_1-a_2)^2 > 0$. If $c_{11}^2 \ge \mu^2$, $D_u(p)$ is strictly increasing on $[0, 1]$ and peaks at $p = 1$ (value $|c_{10}| + |c_{11}|$). If $c_{11}^2 < \mu^2$, the unique unconstrained maximizer is $p_{\mathrm{un}}^* = \frac{q(1-q)(a_1-a_2)^2}{2(\mu^2 - c_{11}^2)} > 0$; it lies in $(0, 1)$ iff $2(\mu^2 - c_{11}^2) > q(1-q)(a_1-a_2)^2$, yielding~\eqref{eq:ad-un}. Finally, when $c_{10} c_{11} > 0$,~\eqref{eq:ad-cl} gives $\mu^2 - c_{11}^2 = q(1-q)(a_1-a_2)^2 + c_{10}c_{11} > q(1-q)(a_1-a_2)^2$, so $p_{\mathrm{un}}^* < \frac{1}{2} < 1$ and $\|\Delta_q\|_{1 \to 1} > |2q - 1|$. Moreover, evaluating $f_{\mathrm{EA}}$ at $p = p_{\mathrm{un}}^*$ yields $f_{\mathrm{EA}}(p_{\mathrm{un}}^*) > \sqrt{D_u(p_{\mathrm{un}}^*)}$ strictly because $c_{10} p_{\mathrm{un}}^* \neq 0$ and the trace-norm triangle inequality on the block-decomposed $\ket{10}$ sector is strict (as the $2\times 2$ block $M(p_{\mathrm{un}}^*)$ has opposite-sign eigenvalues while the unassisted matrix shifts $m_{00}$ by $c_{10}p_{\mathrm{un}}^*$ of the same sign as $2q-1$); hence $\|\Delta_q\|_\diamond \ge f_{\mathrm{EA}}(p_{\mathrm{un}}^*) > \|\Delta_q\|_{1 \to 1} > |2q - 1|$.
+\end{proof}
+
+Specializing Theorem~\ref{thm:ad} to equal priors $q = 1/2$ generalizes the qubit results of~\cite{RexitiMancini2021} to all dimensions $d \ge 2$ and exposes exact second-order ($C^1$-smooth) phase transitions and a sharp universal entanglement-advantage ceiling:
+
+\begin{corollary}[Equal-Prior Three-Phase Diagram, Exact $C^1$ Jumps, and Universal Ratio Ceiling $2/\sqrt{3}$]\label{cor:ad-equal}
+For every $d \ge 2$ and $0 \le \gamma_1 < \gamma_2 \le 1$, set $\delta := a_1 - a_2 > 0$ and $s := a_1 + a_2 \in (0, 2)$. Then:
+\begin{equation}\label{eq:ad-equal-3phase}
+\|\mathcal{A}_{\gamma_1}^{(d)} - \mathcal{A}_{\gamma_2}^{(d)}\|_\diamond = \begin{cases}
+2\delta s, & s \ge 1,\\[4pt]
+\dfrac{2\delta}{2 - s}, & s \le 1,
+\end{cases}
+\qquad
+\|\mathcal{A}_{\gamma_1}^{(d)} - \mathcal{A}_{\gamma_2}^{(d)}\|_{1 \to 1} = \begin{cases}
+2\delta s, & s \ge \tfrac{1}{\sqrt{2}},\\[4pt]
+\dfrac{\delta}{\sqrt{1 - s^2}}, & s \le \tfrac{1}{\sqrt{2}}.
+\end{cases}
+\end{equation}
+Both norms undergo exact second-order ($C^1$-smooth) phase transitions as functions of $s$ at $s_1 = 1$ and $s_2 = 1/\sqrt{2}$ with exact positive second-derivative jumps $\Delta(\partial_s^2 \|\cdot\|_\diamond)|_{s=1} = 4\delta$ and $\Delta(\partial_s^2 \|\cdot\|_{1\to 1})|_{s=1/\sqrt{2}} = 8\sqrt{2}\,\delta$. Across all $d \ge 2$ and all $0 \le \gamma_1 < \gamma_2 \le 1$, the entanglement-advantage ratio obeys the universal sharp ceiling
+\begin{equation}\label{eq:ad-ratio-ceiling}
+\Gamma_{\mathrm{EA}}\bigl(\mathcal{A}_{\gamma_1}^{(d)}, \mathcal{A}_{\gamma_2}^{(d)}\bigr)
+= \begin{cases}
+1, & s \ge 1,\\
+\dfrac{1}{s(2 - s)}, & \tfrac{1}{\sqrt{2}} \le s \le 1,\\[6pt]
+\dfrac{2\sqrt{1 - s^2}}{2 - s}, & 0 < s \le \tfrac{1}{\sqrt{2}},
+\end{cases}
+\;\le\; \frac{2}{\sqrt{3}},
+\end{equation}
+attained uniquely along the curve $\sqrt{1 - \gamma_1} + \sqrt{1 - \gamma_2} = \frac{1}{2}$ (e.g.\ $\gamma_1 = \frac{3}{4}, \gamma_2 = 1$).
+\end{corollary}
+\begin{proof}
+At $q = 1/2$, $c_{10} = -\frac{1}{2}\delta s < 0$, $c_{11} = \frac{1}{2}\delta s > 0$, $\mu = \frac{1}{2}\delta > 0$, so $\sigma = -1$, $N_{-1} = -\frac{1}{2}\delta$, $L_{-1} = -\frac{1}{2}\delta(2 - s)$, and multiplying Theorem~\ref{thm:ad} by $2$ gives~\eqref{eq:ad-equal-3phase}. Direct differentiation gives $C^1$-tangency and jumps $\frac{4\delta}{(2-s)^3}\big|_{s=1} = 4\delta$ and $\delta\frac{1 + 2s^2}{(1-s^2)^{5/2}}\big|_{s=1/\sqrt{2}} = 8\sqrt{2}\,\delta$. Finally, on $[1/\sqrt{2}, 1]$, $\frac{1}{s(2-s)} \le \frac{2}{2\sqrt{2}-1} < \frac{2}{\sqrt{3}}$ (since $3\cdot 4 < (4\sqrt{2}-2)^2$); on $(0, 1/\sqrt{2}]$, $(2 - s)^2 - 3(1 - s^2) = (1 - 2s)^2 \ge 0$ proves $\frac{2\sqrt{1-s^2}}{2-s} \le \frac{2}{\sqrt{3}}$ with equality iff $s = \frac{1}{2}$.
+\end{proof}
+
+\section{All-\texorpdfstring{$d$}{d} \texorpdfstring{$O(d)$}{O(d)}-Covariant Channel Simplex and Real-vs.-Complex-vs.-Entangled Hierarchy}\label{sec:covariant}
+
+For any $d \ge 2$, the identity channel $\mathcal{I}_d(\rho) = \rho$, the antisymmetric Werner--Holevo channel $\mathcal{W}_d^-(\rho) := \frac{\Tr(\rho)I_d - \rho^T}{d - 1}$, and the symmetric Werner--Holevo channel $\mathcal{W}_d^+(\rho) := \frac{\Tr(\rho)I_d + \rho^T}{d + 1}$ span the two-dimensional $O(d)$-covariant channel simplex $\mathcal{S}_d := \operatorname{conv}\{\mathcal{I}_d, \mathcal{W}_d^-, \mathcal{W}_d^+\}$ (which contains all depolarizing channels $\mathcal{D}_p = (1 - p)\mathcal{I}_d + p\frac{d-1}{2d}\mathcal{W}_d^- + p\frac{d+1}{2d}\mathcal{W}_d^+$). Every prior-weighted difference $\Delta_q = q\Phi_1 - (1-q)\Phi_2$ ($\Phi_1, \Phi_2 \in \mathcal{S}_d$, $q \in (0, 1)$) takes the form
+\begin{equation}\label{eq:cov-delta}
+\Delta = c_0 \mathcal{I}_d + c_- \mathcal{W}_d^- + c_+ \mathcal{W}_d^+ \qquad (c_0, c_-, c_+ \in \RR).
+\end{equation}
+
+\begin{theorem}[All-$d$ $O(d)$-Covariant Exact Norms and Universal Real-vs.-Imaginary Dichotomy]\label{thm:covariant}
+For every dimension $d \ge 2$ and every $\Delta = c_0 \mathcal{I}_d + c_- \mathcal{W}_d^- + c_+ \mathcal{W}_d^+$ ($c_0, c_-, c_+ \in \RR$), set $\beta := \frac{c_+}{d + 1} - \frac{c_-}{d - 1}$ and $\lambda_\perp := \frac{c_+}{d + 1} + \frac{c_-}{d - 1}$. Then:
+\begin{enumerate}
+\item[(a)] \textbf{Exact Diamond Norm ($O(d)$-Irreducibility):} Attained by the maximally entangled state $\ket{\Phi_d^+} = d^{-1/2}\sum_{i=0}^{d-1}\ket{ii}$,
+\begin{equation}\label{eq:cov-diamond}
+\|\Delta\|_\diamond = \left|c_0 + \frac{2 c_+}{d(d + 1)}\right| + \frac{(d - 1)(d + 2)}{d(d + 1)}|c_+| + |c_-|.
+\end{equation}
+\item[(b)] \textbf{Exact Real-Probe and Complex-Probe Unassisted Norms (Universal Real-vs.-Imaginary Dichotomy):} For any pure input $\ket{\psi} \in \CC^d$ with imaginarity overlap $x := |\braket{\psi^*}{\psi}| \in [0, 1]$,
+\begin{equation}\label{eq:cov-x}
+\|\Delta(\ket{\psi}\bra{\psi})\|_1 = (d - 2)|\lambda_\perp| + \max\!\left(|2\lambda_\perp + c_0 + \beta|,\; \sqrt{(c_0 - \beta)^2 + 4 c_0 \beta x^2}\right),
+\end{equation}
+which is monotone in $x^2 \in [0, 1]$. Consequently, the real-probe norm is
+\begin{equation}\label{eq:cov-real}
+\|\Delta\|_{1 \to 1}^{\RR} = (d - 1)|\lambda_\perp| + |\lambda_\perp + c_0 + \beta|,
+\end{equation}
+while the unconstrained complex-probe norm $\|\Delta\|_{1 \to 1}^{\CC}$ is always achieved either by a pure real state ($x = 1$, when $c_0\beta \ge 0$) or by a maximally imaginary state ($\braket{\psi^*}{\psi} = 0$, $x = 0$, e.g.\ $\frac{\ket{0}+i\ket{1}}{\sqrt{2}}$, when $c_0\beta < 0$):
+\begin{equation}\label{eq:cov-complex}
+\|\Delta\|_{1 \to 1}^{\CC} = \begin{cases}
+(d - 1)|\lambda_\perp| + |\lambda_\perp + c_0 + \beta|, & c_0\beta \ge 0,\\
+(d - 2)|\lambda_\perp| + |\lambda_\perp + c_0| + |\lambda_\perp + \beta|, & c_0\beta < 0.
+\end{cases}
+\end{equation}
+In particular, complex probes strictly beat real probes iff $c_0\beta < 0$ and $|c_0 - \beta| > |2\lambda_\perp + c_0 + \beta|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Since $O^* = O$ for every real orthogonal matrix $O \in O(d)$, all three generators $\mathcal{I}_d, \mathcal{W}_d^-, \mathcal{W}_d^+$ satisfy $\Phi(O\rho O^T) = O\Phi(\rho)O^T$, so $J(\Delta) = c_0 d\ket{\Phi_d^+}\bra{\Phi_d^+} + \frac{2 c_-}{d-1}\Pi_{\mathrm{asym}} + \frac{2 c_+}{d+1}\Pi_{\mathrm{sym}}$ is $O(d)\otimes O(d)$-invariant (where $\Pi_{\mathrm{sym}}, \Pi_{\mathrm{asym}}$ are the symmetric and antisymmetric projectors on $\CC^d \otimes \CC^d$ and $\ket{\Phi_d^+} \in \operatorname{range}(\Pi_{\mathrm{sym}})$). Hence both positive and negative parts $J(\Delta)_\pm$ are $O(d) \otimes O(d)$-invariant, so $\Tr_B(J(\Delta)_\pm)$ commute with all $O \in O(d)$. Because the fundamental representation of $O(d)$ on $\CC^d$ is irreducible for every $d \ge 2$ (for $d = 2$, $O(2)$ swaps the $SO(2)$ eigenspaces $\CC(\ket{0}\pm i\ket{1})$), $\Tr_B(J(\Delta)_\pm) = \frac{\Tr(J(\Delta)_\pm)}{d}I_d$. Setting $Y_0 = J(\Delta)_+$, $Y_1 = J(\Delta)_-$ in~\eqref{eq:watrous-sdp} yields $\|\Delta\|_\diamond = \frac{1}{d}\|J(\Delta)\|_1$, attained by $\ket{\Phi_d^+}$. Summing the three orthogonal eigenspaces---$\ket{\Phi_d^+}$ (mult.\ $1$, eig.\ $c_0 d + \frac{2c_+}{d+1}$), $\Pi_{\mathrm{sym}} - \ket{\Phi_d^+}\bra{\Phi_d^+}$ (mult.\ $\frac{d(d+1)}{2} - 1$, eig.\ $\frac{2c_+}{d+1}$), and $\Pi_{\mathrm{asym}}$ (mult.\ $\frac{d(d-1)}{2}$, eig.\ $\frac{2c_-}{d-1}$)---and dividing by $d$ yields~\eqref{eq:cov-diamond}.
+
+\emph{Part (b).} For any pure state $\ket{\psi} \in \CC^d$, $\Delta(\ket{\psi}\bra{\psi}) = c_0\ket{\psi}\bra{\psi} + \beta\ket{\psi^*}\bra{\psi^*} + \lambda_\perp I_d$. On $\operatorname{span}\{\ket{\psi}, \ket{\psi^*}\}^\perp$ (dimension $d - 2$ when $x < 1$), the eigenvalue is $\lambda_\perp$. On the $2$-dimensional span of $\ket{\psi}$ and $\ket{\psi^*}$, the operator $c_0\ket{\psi}\bra{\psi} + \beta\ket{\psi^*}\bra{\psi^*}$ has trace $c_0 + \beta$ and determinant $c_0\beta(1 - x^2)$, hence eigenvalues $\frac{1}{2}\bigl(c_0 + \beta \pm \sqrt{(c_0 + \beta)^2 - 4c_0\beta(1-x^2)}\bigr) = \frac{1}{2}\bigl(c_0 + \beta \pm \sqrt{(c_0 - \beta)^2 + 4c_0\beta x^2}\bigr)$. Adding $\lambda_\perp$ and using $|u + r| + |u - r| = 2\max(|u|, r)$ yields~\eqref{eq:cov-x} (which also holds continuously at $x = 1$, where the two eigenvalues collapse to $\lambda_\perp$ and $\lambda_\perp + c_0 + \beta$). Monotonicity in $x^2 \in [0, 1]$ forces the global maximum to occur at $x = 1$ when $c_0\beta \ge 0$ and at $x = 0$ when $c_0\beta < 0$, yielding~\eqref{eq:cov-real}--\eqref{eq:cov-complex}.
+\end{proof}
+
+\begin{corollary}[Exact Three-Tier Real $<$ Complex $\le$ Entangled Separation for $\mathcal{I}_d$ vs.\ $\mathcal{W}_d^+$]\label{cor:three-tier}
+For every dimension $d \ge 2$, the identity channel $\mathcal{I}_d$ and symmetric Werner--Holevo channel $\mathcal{W}_d^+$ satisfy
+\begin{equation}\label{eq:id-wp-3tier}
+\|\mathcal{I}_d - \mathcal{W}_d^+\|_{1 \to 1}^{\RR} = \frac{2(d - 1)}{d + 1}
+\;<\; \|\mathcal{I}_d - \mathcal{W}_d^+\|_{1 \to 1}^{\CC} = \frac{2d}{d + 1}
+\;\le\; \|\mathcal{I}_d - \mathcal{W}_d^+\|_\diamond = \frac{2(d - 1)(d + 2)}{d(d + 1)}.
+\end{equation}
+The imaginarity advantage (complex over real probes) equals $\frac{2}{d + 1} > 0$ for all $d \ge 2$, reaching an exact $2\times$ multiplicative boost with \emph{zero} entanglement gap at $d = 2$ ($\frac{2}{3} < \frac{4}{3} = \frac{4}{3}$). The entanglement gap equals $\frac{2(d - 2)}{d(d + 1)}$, which is strictly positive for all $d \ge 3$ and attains its universal maximum $\frac{1}{5}$ uniquely at the integer tie $d \in \{4, 5\}$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:covariant} to $(c_0, c_-, c_+) = (1, 0, -1)$, where $\beta = \lambda_\perp = -\frac{1}{d+1}$ so $c_0\beta = -\frac{1}{d+1} < 0$. The gap inequalities follow from $2(d-1)(d+2) - 2d^2 = 2(d-2)$ and $d(d+1) - 10(d-2) = (d-4)(d-5) \ge 0$ for all integers $d \in \mathbb{Z}$.
+\end{proof}
+
+\section{Odd-Subset Global-Transpose Multi-Copy Rigidity}\label{sec:multicopy}
+
+While a single entangled ancilla discriminates $\mathcal{W}_d^-$ from $\mathcal{W}_d^+$ with zero error in $N = 1$ use ($\|\mathcal{W}_d^- - \mathcal{W}_d^+\|_\diamond = 2$, vs.\ $\|\mathcal{W}_d^- - \mathcal{W}_d^+\|_{1 \to 1} = \frac{4}{d+1}$~\cite{Sacchi2005,PianiWatrous2009}), a natural question is whether sending an $N$-qudit \emph{multipartite entangled} probe (without an ancilla) into $N$ parallel channel uses $(\mathcal{W}_d^\pm)^{\otimes N}$ outperforms unentangled product probes $\ket{0}^{\otimes N}$. We prove that multipartite input entanglement across all $N$ uses provides \emph{identically zero} advantage for every dimension $d \ge 2$, every $N \ge 1$, and every prior $q \in (0, 1)$.
+
+\begin{theorem}[All-$d$, All-$N$, Arbitrary-Prior Odd-Subset Global-Transpose Rigidity]\label{thm:multicopy}
+For every dimension $d \ge 2$, every copy number $N \ge 1$, and every $N$-qudit state $\rho \in \mathcal{D}((\CC^d)^{\otimes N})$ (with arbitrary multipartite entanglement):
+\begin{enumerate}
+\item[(a)] \textbf{Odd-Subset Global-Transpose Positivity Identity:} Letting $T^{\otimes N}$ denote global transposition across all $N$ subsystems and $\rho_S := \Tr_{S^c}(\rho)$ denote the reduced marginal on subset $S \subseteq \{1, \dots, N\}$,
+\begin{equation}\label{eq:odd-subset-pos}
+\Bigl[(d + 1)^N (\mathcal{W}_d^+)^{\otimes N}(\rho) - (d - 1)^N (\mathcal{W}_d^-)^{\otimes N}(\rho)\Bigr]^{T^{\otimes N}}
+= 2 \sum_{\substack{S \subseteq \{1, \dots, N\} \\ |S|\text{ odd}}} \rho_S \otimes I_{S^c} \;\ge\; 0,
+\end{equation}
+and hence $(\mathcal{W}_d^+)^{\otimes N}(\rho) \ge \left(\frac{d - 1}{d + 1}\right)^N (\mathcal{W}_d^-)^{\otimes N}(\rho)$ for every $\rho \in \mathcal{D}((\CC^d)^{\otimes N})$.
+\item[(b)] \textbf{Exact All-$N$, Arbitrary-Prior $1 \to 1$ Norm \& Zero Input-Entanglement Advantage:} For every prior $q \in (0, 1)$,
+\begin{equation}\label{eq:wh-multicopy-exact}
+\bigl\|q\,(\mathcal{W}_d^-)^{\otimes N} - (1 - q)\,(\mathcal{W}_d^+)^{\otimes N}\bigr\|_{1 \to 1}
+= \max\!\left(|1 - 2q|,\; 1 - 2(1 - q)\left(\frac{d - 1}{d + 1}\right)^N\right),
+\end{equation}
+saturated identically by the unentangled product probe $\ket{0}^{\otimes N}$. In particular, at equal priors $q = 1/2$, $\|(\mathcal{W}_d^-)^{\otimes N} - (\mathcal{W}_d^+)^{\otimes N}\|_{1 \to 1} = 2\bigl(1 - (\frac{d - 1}{d + 1})^N\bigr)$.
+\item[(c)] \textbf{Exact Blind-Guessing Collapse Threshold \& $\Theta(d)$ Sample-Complexity Separation:} Defining $q_c(d, N) := \frac{(d - 1)^N}{(d + 1)^N + (d - 1)^N}$, whenever $q \le q_c(d, N)$ \emph{no} $N$-copy parallel no-ancilla strategy (even with arbitrary multipartite input entanglement and joint output measurements) can beat trivial blind guessing ($p_{\mathrm{err}} = q$), whereas a single entangled ancilla achieves $p_{\mathrm{err}} = 0$ at $N = 1$ for every $q \in (0, 1)$. At $q = 1/2$, achieving error probability $\le \varepsilon \in (0, \frac{1}{2})$ without ancilla requires $N_{\mathrm{un}}(\varepsilon) = \bigl\lceil \frac{\ln(1/(2\varepsilon))}{\ln((d+1)/(d-1))} \bigr\rceil = \Theta(d \ln(1/\varepsilon))$ parallel uses versus $N_{\mathrm{EA}} = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Writing $(d + 1)\mathcal{W}_d^+ = \mathcal{R}' + \mathcal{T}$ and $(d - 1)\mathcal{W}_d^- = \mathcal{R}' - \mathcal{T}$ where $\mathcal{R}'(X) := \Tr(X)I_d$ and $\mathcal{T}(X) := X^T$, expanding the $N$-fold tensor products yields
+\[
+(d + 1)^N (\mathcal{W}_d^+)^{\otimes N}(\rho) = \sum_{S \subseteq [N]} \rho_S^{T_S} \otimes I_{S^c}, \qquad
+(d - 1)^N (\mathcal{W}_d^-)^{\otimes N}(\rho) = \sum_{S \subseteq [N]} (-1)^{|S|} \rho_S^{T_S} \otimes I_{S^c}.
+\]
+Applying the global transpose $T^{\otimes N}$ (which is positive, preserving all eigenvalues and mapping $(\rho_S^{T_S} \otimes I_{S^c})^{T^{\otimes N}} = \rho_S \otimes I_{S^c}$) cancels every even-$|S|$ term ($1 - (-1)^{|S|} = 0$) and doubles every odd-$|S|$ term ($1 - (-1)^{|S|} = 2$), giving~\eqref{eq:odd-subset-pos}. Since every marginal $\rho_S \ge 0$, the right-hand side is PSD, and applying $T^{\otimes N}$ again yields $(\mathcal{W}_d^+)^{\otimes N}(\rho) \ge \lambda (\mathcal{W}_d^-)^{\otimes N}(\rho)$ with $\lambda := \left(\frac{d - 1}{d + 1}\right)^N$.
+
+\emph{Part (b).} For any Hermitian operator $H = \sigma - \tau$ with trace $\Tr(H) = t$, writing $H = H_+ - H_-$ gives $\|H\|_1 = \Tr(H_+) + \Tr(H_-) = 2\Tr(H_+) - t$. Here $H := q(\mathcal{W}_d^-)^{\otimes N}(\rho) - (1-q)(\mathcal{W}_d^+)^{\otimes N}(\rho)$ has trace $t = 2q - 1$ and satisfies
+\[
+H \le \bigl(q - (1 - q)\lambda\bigr)(\mathcal{W}_d^-)^{\otimes N}(\rho)
+\]
+by Part~(a). If $q \le (1-q)\lambda$ (i.e.\ $q \le q_c(d, N)$), then $H \le 0$ so $H_+ = 0$ and $\|H\|_1 = 1 - 2q = |1 - 2q|$. If $q > (1-q)\lambda$, then for any projection $\Pi$, $\Tr(\Pi H) \le (q - (1-q)\lambda)\Tr(\Pi(\mathcal{W}_d^-)^{\otimes N}(\rho)) \le q - (1-q)\lambda$, so $\Tr(H_+) \le q - (1-q)\lambda$ and hence $\|H\|_1 = 2\Tr(H_+) - (2q-1) \le 1 - 2(1-q)\lambda$. Conversely, on the product probe $\ket{0}^{\otimes N}$, the commuting diagonal outputs $\rho_-^{\otimes N}$ (uniform over the $(d-1)^N$ strings in $\{1,\dots,d-1\}^N$ with weight $(d-1)^{-N}$) and $\rho_+^{\otimes N}$ (weight $(d+1)^{-N}$ on those same $(d-1)^N$ strings, total weight $\lambda$, and remaining weight $1 - \lambda$ on strings containing at least one $0$) satisfy $\Tr(H_+) = (q - (1-q)\lambda)_+$, saturating~\eqref{eq:wh-multicopy-exact} identically.
+
+\emph{Part (c).} Follows immediately from~\eqref{eq:wh-multicopy-exact}: $p_{\mathrm{err}} = \frac{1 - \|H\|_1}{2} = q$ for $q \le q_c(d, N)$, while at $q = 1/2$, $p_{\mathrm{err}} = \frac{1}{2}\bigl(\frac{d-1}{d+1}\bigr)^N \le \varepsilon \iff N \ge \frac{\ln(1/(2\varepsilon))}{\ln((d+1)/(d-1))}$, and $\ln\frac{d+1}{d-1} = \frac{2}{d} + O(d^{-3})$.
+\end{proof}
+
+\section{Pauli and Weyl--Heisenberg Ceilings and Symplectic-Bent Realization}\label{sec:pauli}
+
+Consider $n$-qubit Pauli channels $\Phi_{\vec{p}}(\rho) = \sum_{a \in \mathbb{F}_2^{2n}} p_a P_a \rho P_a$ on $\CC^d$ ($d = 2^n$, where $\{P_a\}$ are the $d^2$ Hermitian $n$-qubit Pauli operators). For any pair $(\Phi_{\vec{p}}, \Phi_{\vec{q}})$ with difference vector $\delta_a := p_a - q_a$ ($\sum_a \delta_a = 0$), Weyl--Heisenberg covariance gives $\|\Phi_{\vec{p}} - \Phi_{\vec{q}}\|_\diamond = \|\vec{\delta}\|_1$~\cite{Watrous2018}. Determining the unassisted norm $\|\Phi_{\vec{p}} - \Phi_{\vec{q}}\|_{1 \to 1}$ and the maximum entanglement-advantage ratio $\Gamma_{\mathrm{EA}}$ connects directly to Walsh--Hadamard analysis and symplectic bent functions.
+
+\begin{theorem}[Qubit Pauli Ceiling $3/2$ and All-$n$ Symplectic-Bent Realization]\label{thm:pauli}
+For $n$-qubit Pauli channels on $\CC^d$ ($d = 2^n$, $n \ge 1$):
+\begin{enumerate}
+\item[(a)] \textbf{Qubit Pauli $1 \to 1$ Norm and Universal Ceiling $3/2$:} For every pair of single-qubit Pauli channels $(\Phi_{\vec{p}}, \Phi_{\vec{q}})$ with zero-sum difference vector $\vec{\delta} = (\delta_0, \delta_x, \delta_y, \delta_z)$ and Walsh--Hadamard eigenvalues
+\[
+\lambda_x = \delta_0 + \delta_x - \delta_y - \delta_z, \qquad
+\lambda_y = \delta_0 - \delta_x + \delta_y - \delta_z, \qquad
+\lambda_z = \delta_0 - \delta_x - \delta_y + \delta_z,
+\]
+one has
+\begin{equation}\label{eq:pauli-qubit}
+\|\Phi_{\vec{p}} - \Phi_{\vec{q}}\|_{1 \to 1} = \max\bigl(|\lambda_x|,\, |\lambda_y|,\, |\lambda_z|\bigr) = \|\hat{\delta}\|_\infty,
+\qquad
+\Gamma_{\mathrm{EA}}(\Phi_{\vec{p}}, \Phi_{\vec{q}}) = \frac{\|\vec{\delta}\|_1}{\|\hat{\delta}\|_\infty} \;\le\; \frac{3}{2},
+\end{equation}
+with equality $\Gamma_{\mathrm{EA}} = 3/2$ if and only if $|\lambda_x| = |\lambda_y| = |\lambda_z| > 0$.
+\item[(b)] \textbf{Exact All-$n$ Symplectic-Bent Realization of $\mathcal{W}_{2^n}^\pm$:} For every $n \ge 1$ ($d = 2^n$), partitioning the $d^2$ Hermitian $n$-qubit Pauli operators into the $\frac{d(d+1)}{2}$ symmetric operators ($P_a^T = +P_a$, even number of $Y$ factors) and the $\frac{d(d-1)}{2}$ antisymmetric operators ($P_a^T = -P_a$, odd number of $Y$ factors) yields the exact Pauli-channel representations
+\begin{equation}\label{eq:bent-wh}
+\mathcal{W}_{2^n}^+(\rho) = \frac{2}{d(d + 1)}\sum_{P_a^T = +P_a} P_a \rho P_a, \qquad
+\mathcal{W}_{2^n}^-(\rho) = \frac{2}{d(d - 1)}\sum_{P_a^T = -P_a} P_a \rho P_a,
+\end{equation}
+achieving $\Gamma_{\mathrm{EA}}(\mathcal{W}_{2^n}^-, \mathcal{W}_{2^n}^+) = \frac{2^n + 1}{2}$, which strictly beats the depolarizing ratio $\Gamma_{\mathrm{EA}}(\mathcal{I}_d, \mathcal{D}_p) = 1 + \frac{1}{d}$ by $\frac{(d+1)(d-2)}{2d} > 0$ for every $n \ge 2$ ($d \ge 4$), while lying within the universal Smith--Watrous ceiling $\Gamma_{\mathrm{EA}}(\Phi_1, \Phi_2) \le d$~\cite{Watrous2018}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} On any pure qubit state $\rho = \frac{1}{2}(I_2 + \vec{r}\cdot\vec{\sigma})$ ($\|\vec{r}\|_2 = 1$), $(\Phi_{\vec{p}} - \Phi_{\vec{q}})(\rho) = \frac{1}{2}(\lambda_x r_x X + \lambda_y r_y Y + \lambda_z r_z Z)$ has trace norm $\sqrt{\lambda_x^2 r_x^2 + \lambda_y^2 r_y^2 + \lambda_z^2 r_z^2}$, whose maximum over the unit sphere is $\max(|\lambda_x|, |\lambda_y|, |\lambda_z|) = \|\hat{\delta}\|_\infty =: M$. Inverting the Walsh--Hadamard map with $\delta_0 + \delta_x + \delta_y + \delta_z = 0$ gives
+\[
+4\delta_0 = \lambda_x + \lambda_y + \lambda_z, \quad
+4\delta_x = \lambda_x - \lambda_y - \lambda_z, \quad
+4\delta_y = -\lambda_x + \lambda_y - \lambda_z, \quad
+4\delta_z = -\lambda_x - \lambda_y + \lambda_z.
+\]
+Hence $4\|\vec{\delta}\|_1 = |\lambda_x + \lambda_y + \lambda_z| + |\lambda_x - \lambda_y - \lambda_z| + |-\lambda_x + \lambda_y - \lambda_z| + |-\lambda_x - \lambda_y + \lambda_z|$, a convex function on the cube $[-M, M]^3$. Every vertex $(\lambda_x, \lambda_y, \lambda_z) \in \{\pm M\}^3$ attains the exact value $3M + M + M + M = 6M$, proving $\|\vec{\delta}\|_1 \le \frac{3}{2}M$. To see that equality holds iff $|\lambda_x| = |\lambda_y| = |\lambda_z| = M$, note that permuting coordinates, flipping any two signs, or flipping all three signs leaves the four-term sum invariant; hence we may assume without loss of generality $M \ge \lambda_x \ge \lambda_y \ge \lambda_z \ge 0$ (replacing $(\lambda_x, \lambda_y, \lambda_z)$ by $(|\lambda_x|, |\lambda_y|, |\lambda_z|)$ if needed, since flipping one sign alone replaces the sum with an equivalent sign-even tuple when an odd number of negatives occur---explicitly, if $\lambda_x \ge \lambda_y \ge |\lambda_z|$ with $\lambda_z < 0$, set $(\tilde{\lambda}_x, \tilde{\lambda}_y, \tilde{\lambda}_z) = (\lambda_x, \lambda_y, -\lambda_z)$ and observe the multiset $\{|\pm \lambda_x \pm \lambda_y \pm \lambda_z|\}$ over even vs.\ odd numbers of minus signs: since $4\|\vec{\delta}\|_1$ sums the four patterns with an even number of minus signs, replacing $\lambda_z \mapsto -\lambda_z$ swaps the four even-sign patterns with the four odd-sign patterns, which equals $4\|\vec{\delta}\|_1$ evaluated at $(\lambda_x, \lambda_y, -\lambda_z)$ with all signs negated on two coordinates, hence identical in magnitude!). With $M \ge \lambda_x \ge \lambda_y \ge \lambda_z \ge 0$, every term except $\lambda_x - \lambda_y - \lambda_z$ has a fixed sign ($\lambda_x + \lambda_y + \lambda_z \ge 0$, $\lambda_x - \lambda_y + \lambda_z \ge 0$, $\lambda_x + \lambda_y - \lambda_z \ge 0$). If $\lambda_x \ge \lambda_y + \lambda_z$, the sum evaluates to $4\lambda_x \le 4M < 6M$; if $\lambda_x < \lambda_y + \lambda_z$, it evaluates to $2(\lambda_x + \lambda_y + \lambda_z) \le 6M$, with equality iff $\lambda_x = \lambda_y = \lambda_z = M$.
+
+\emph{Part (b).} For a single qubit, $\frac{1}{2}(I\rho I + X\rho X + Z\rho Z - Y\rho Y) = \rho^T$ and $\frac{1}{2}(I\rho I + X\rho X + Z\rho Z + Y\rho Y) = \Tr(\rho)I_2$. Taking the $n$-fold tensor product over $P_a = \bigotimes_{k=1}^n \sigma_{a_k}$ gives $\frac{1}{d}\sum_a P_a \rho P_a = \Tr(\rho)I_d$ and $\frac{1}{d}\sum_a (-1)^{\#Y(a)} P_a \rho P_a = \rho^T$, where $(-1)^{\#Y(a)} = +1$ iff $P_a^T = +P_a$. Adding and subtracting these two identities yields $\sum_{P_a^T = \pm P_a} P_a \rho P_a = \frac{d}{2}(\Tr(\rho)I_d \pm \rho^T)$, while setting $\rho = I_d$ and taking traces confirms the counts $\frac{d(d\pm 1)}{2}$ (since $\Tr(I_d^T) = d$ and $\Tr(I_d)\Tr(I_d) = d^2$). Dividing by $\frac{d(d\pm 1)}{2}$ proves~\eqref{eq:bent-wh}, and $\Gamma_{\mathrm{EA}}(\mathcal{W}_d^-, \mathcal{W}_d^+) = \frac{2}{4/(d+1)} = \frac{d+1}{2}$ follows from Theorem~\ref{thm:covariant}.
+\end{proof}
+
+\section{Unambiguous Channel Discrimination and Chernoff Separations}\label{sec:ucd}
+
+Finally, we compare minimum-error Helstrom discrimination against equal-prior \emph{unambiguous channel discrimination} (UCD) and asymptotic Quantum Chernoff exponents $\xi_Q$ across all four canonical channel families.
+
+\begin{theorem}[All-$d$ Unambiguous Channel Discrimination and Quantum Chernoff Separations]\label{thm:ucd}
+For every dimension $d \ge 2$:
+\begin{enumerate}
+\item[(a)] \textbf{Werner--Holevo Channels ($\mathcal{W}_d^-$ vs.\ $\mathcal{W}_d^+$):} Unambiguous discrimination achieves an exact $(d + 1)\times$ entanglement boost---strictly double the Helstrom ratio $\frac{d+1}{2}$---with unambiguous probability gain $\Delta P_{\mathrm{UD}} = \frac{d}{d+1}$ strictly exceeding twice the Helstrom probability gain $2\Delta p_{\mathrm{H}} = \frac{d-1}{d+1}$ by $\frac{1}{d+1} > 0$:
+\begin{equation}\label{eq:ucd-wh}
+P_{\mathrm{UD}}^{\mathrm{un}}(\mathcal{W}_d^-, \mathcal{W}_d^+) = \frac{1}{d + 1} \;<\; P_{\mathrm{UD}}^{\mathrm{EA}}(\mathcal{W}_d^-, \mathcal{W}_d^+) = 1,
+\qquad
+\xi_Q^{\mathrm{un}} = \ln\frac{d + 1}{d - 1} \;<\; \xi_Q^{\mathrm{EA}} = +\infty.
+\end{equation}
+\item[(b)] \textbf{Identity vs.\ Symmetric Werner--Holevo ($\mathcal{I}_d$ vs.\ $\mathcal{W}_d^+$):} Unambiguous discrimination exhibits the exact three-tier real $<$ complex $\le$ entangled hierarchy
+\begin{equation}\label{eq:ucd-id-wp}
+P_{\mathrm{UD}}^{\RR}(\mathcal{I}_d, \mathcal{W}_d^+) = \frac{d - 1}{2(d + 1)}
+\;<\; P_{\mathrm{UD}}^{\CC}(\mathcal{I}_d, \mathcal{W}_d^+) = \frac{d}{2(d + 1)}
+\;\le\; P_{\mathrm{UD}}^{\mathrm{EA}}(\mathcal{I}_d, \mathcal{W}_d^+) = \frac{(d - 1)(d + 2)}{2 d(d + 1)},
+\end{equation}
+with exact $2\times$ imaginarity boost and zero entanglement gap at $d = 2$, and strict entanglement boost for every $d \ge 3$.
+\item[(c)] \textbf{Identity vs.\ Depolarizing ($\mathcal{I}_d$ vs.\ $\mathcal{D}_p$, $p \in (0, 1]$):} Both UCD and the Quantum Chernoff exponent exhibit strict entanglement advantage for every $d \ge 2$ and $p \in (0, 1]$:
+\begin{equation}\label{eq:ucd-dep}
+P_{\mathrm{UD}}^{\mathrm{un}} = \frac{p(d - 1)}{2d} \;<\; P_{\mathrm{UD}}^{\mathrm{EA}} = \frac{p(d^2 - 1)}{2d^2} = \frac{d + 1}{d}\,P_{\mathrm{UD}}^{\mathrm{un}},
+\end{equation}
+and $\xi_Q^{\mathrm{un}}(\mathcal{I}_d, \mathcal{D}_p) = -\ln\bigl(1 - p + \frac{p}{d}\bigr) < -\ln\bigl(1 - p + \frac{p}{d^2}\bigr) = \xi_Q^{\mathrm{EA}}(\mathcal{I}_d, \mathcal{D}_p)$.
+\item[(d)] \textbf{Identity vs.\ Multilevel Amplitude Damping ($\mathcal{A}_0^{(d)}$ vs.\ $\mathcal{A}_\gamma^{(d)}$, $\gamma \in (0, 1]$):} Unlike the covariant families above, UCD exhibits \emph{identically zero} entanglement advantage:
+\begin{equation}\label{eq:ucd-ad}
+P_{\mathrm{UD}}^{\mathrm{un}}\bigl(\mathcal{A}_0^{(d)}, \mathcal{A}_\gamma^{(d)}\bigr) = P_{\mathrm{UD}}^{\mathrm{EA}}\bigl(\mathcal{A}_0^{(d)}, \mathcal{A}_\gamma^{(d)}\bigr) = \frac{\gamma}{2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Recall that for any two states $\rho_1, \rho_2$ where $\operatorname{supp}(\rho_1) \subseteq \operatorname{supp}(\rho_2)$ strictly, the no-error constraint $\Tr(E_1\rho_2) = 0$ forces $E_1 = 0$, while $E_2$ must lie in $\ker(\rho_1)$, so the unique optimal UCD measurement is $E_2 = \Pi_{\ker(\rho_1)}$ with equal-prior success probability $P_{\mathrm{UD}}(\rho_1, \rho_2) = \frac{1}{2}\Tr(\Pi_{\ker(\rho_1)}\rho_2)$~\cite{Chefles1998}. Moreover, when $\rho_1 = \ket{\psi}\bra{\psi}$ is pure, the Quantum Chernoff bound simplifies to $\min_{s \in [0, 1]}\Tr(\rho_1^s \rho_2^{1-s}) = \bra{\psi}\rho_2\ket{\psi}$, giving $\xi_Q(\ket{\psi}\bra{\psi}, \rho_2) = -\ln\bra{\psi}\rho_2\ket{\psi}$~\cite{Audenaert2007}.
+
+\emph{Part (a).} With ancilla, $J(\mathcal{W}_d^-)/d$ and $J(\mathcal{W}_d^+)/d$ are orthogonal ($\Pi_{\mathrm{asym}} \perp \Pi_{\mathrm{sym}}$), giving $P_{\mathrm{UD}}^{\mathrm{EA}} = 1$ and $\xi_Q^{\mathrm{EA}} = +\infty$. Without ancilla, for any pure input $\ket{\psi}$, $\rho_- = \frac{I_d - \ket{\psi^*}\bra{\psi^*}}{d-1}$ has $1$-dimensional kernel $\CC\ket{\psi^*}$ while $\rho_+ = \frac{I_d + \ket{\psi^*}\bra{\psi^*}}{d+1}$ has full rank; thus $E_- = 0$, $E_+ = \ket{\psi^*}\bra{\psi^*}$, and $P_{\mathrm{UD}}^{\mathrm{un}} = \frac{1}{2}\bra{\psi^*}\rho_+\ket{\psi^*} = \frac{1}{d+1}$ (any mixed input $\rho$ has $\operatorname{supp}(\mathcal{W}_d^-(\rho)) = \CC^d$ when $\operatorname{rank}(\rho) \ge 2$, giving $P_{\mathrm{UD}} = 0$). Since $\rho_-, \rho_+$ commute, $\Tr(\rho_-^s \rho_+^{1-s}) = (d-1)^{1-s}/(d+1)^{1-s}$ for $s \in (0, 1]$, minimized as $s \to 0^+$ at $\frac{d-1}{d+1}$, giving $\xi_Q^{\mathrm{un}} = \ln\frac{d+1}{d-1}$.
+
+\emph{Part (b).} For any pure input $\ket{\psi}$ with $|\braket{\psi^*}{\psi}| = x$, $\mathcal{I}_d(\ket{\psi}\bra{\psi}) = \ket{\psi}\bra{\psi}$ is rank-$1$ while $\mathcal{W}_d^+(\ket{\psi}\bra{\psi}) = \frac{I_d + \ket{\psi^*}\bra{\psi^*}}{d+1}$ has full rank, so $P_{\mathrm{UD}} = \frac{1}{2}\Tr((I_d - \ket{\psi}\bra{\psi})\frac{I_d + \ket{\psi^*}\bra{\psi^*}}{d+1}) = \frac{d - x^2}{2(d+1)}$, yielding $\frac{d-1}{2(d+1)}$ at $x = 1$ (real) and $\frac{d}{2(d+1)}$ at $x = 0$ (complex). For any entangled pure probe $\ket{\Psi}_{RA} = \sum_i \sqrt{p_i}\ket{i}_R\ket{u_i}_A$ with reduced state $\rho_A = \sum_i p_i\ket{u_i}\bra{u_i} = R + i A$ ($R = R^T$ real symmetric with $\Tr(R) = 1$, $A = -A^T$ real skew-symmetric), we have $(\id \otimes \mathcal{I}_d)(\ket{\Psi}\bra{\Psi}) = \ket{\Psi}\bra{\Psi}$ and $(\id \otimes \mathcal{W}_d^+)(\ket{\Psi}\bra{\Psi}) = \frac{1}{d+1}(\rho_R \otimes I_d + \ket{\Psi}\bra{\Psi}^{T_A})$. Computing the overlap yields $\bra{\Psi}(\rho_R \otimes I_d)\ket{\Psi} = \Tr(\rho_A^2) = \Tr(R^2) + \Tr(A^T A)$ and $\bra{\Psi}\ket{\Psi}\bra{\Psi}^{T_A}\ket{\Psi} = \sum_{i,j} p_i p_j |\braket{u_i}{u_j^*}|^2 = \Tr(\rho_A \rho_A^*) = \Tr(R^2) - \Tr(A^T A)$. The $\Tr(A^T A)$ terms cancel identically:
+\[
+\bra{\Psi}(\id \otimes \mathcal{W}_d^+)(\ket{\Psi}\bra{\Psi})\ket{\Psi}
+= \frac{\Tr(\rho_A^2) + \Tr(\rho_A \rho_A^*)}{d + 1}
+= \frac{2\Tr(R^2)}{d + 1}
+\ge \frac{2(\Tr R)^2}{d(d + 1)}
+= \frac{2}{d(d + 1)},
+\]
+with equality at $\ket{\Phi_d^+}$ ($R = I_d/d$). Thus $P_{\mathrm{UD}}^{\mathrm{EA}}(\mathcal{I}_d, \mathcal{W}_d^+) = \frac{1}{2}\bigl(1 - \frac{2}{d(d+1)}\bigr) = \frac{(d-1)(d+2)}{2d(d+1)}$.
+
+\emph{Part (c).} For any pure probe $\ket{\Psi}_{RA}$, $\bra{\Psi}(\id \otimes \mathcal{D}_p)(\ket{\Psi}\bra{\Psi})\ket{\Psi} = (1 - p) + \frac{p}{d}\Tr(\rho_A^2)$ (since $\Tr_A(\rho_R \otimes \frac{I_d}{d} \cdot \ket{\Psi}\bra{\Psi}) = \frac{1}{d}\Tr(\rho_R^2) = \frac{1}{d}\Tr(\rho_A^2)$), minimized at $\Tr(\rho_A^2) = \frac{1}{d}$ ($\ket{\Phi_d^+}$) vs.\ $\Tr(\rho_A^2) = 1$ (unassisted pure probe), giving both~\eqref{eq:ucd-dep} and the exact Chernoff exponents.
+
+\emph{Part (d).} For any pure probe $\ket{\Psi}_{RA}$ with ground-state probability $p_0 := \bra{0}\rho_A\ket{0} \in [0, 1]$, $(\id \otimes \mathcal{A}_0^{(d)})(\ket{\Psi}\bra{\Psi}) = \ket{\Psi}\bra{\Psi}$ and
+\begin{align*}
+\bra{\Psi}(\id \otimes \mathcal{A}_\gamma^{(d)})(\ket{\Psi}\bra{\Psi})\ket{\Psi}
+&= |\bra{\Psi}(I_R \otimes K_0)\ket{\Psi}|^2 + \sum_{i=1}^{d-1}|\bra{\Psi}(I_R \otimes K_i)\ket{\Psi}|^2 \\
+&\ge \bigl(p_0 + \sqrt{1 - \gamma}(1 - p_0)\bigr)^2 \ge 1 - \gamma,
+\end{align*}
+attained at $p_0 = 0$ (unentangled excited state $\ket{1}$, where $K_1\ket{1} = \sqrt{\gamma}\ket{0} \perp \ket{1}$), yielding $P_{\mathrm{UD}}^{\mathrm{EA}} = P_{\mathrm{UD}}^{\mathrm{un}} = \frac{\gamma}{2}$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.90]
+% ===================== PANEL (a): Three-Phase Amplitude Damping & Ratio Ceiling =====================
+\begin{scope}[shift={(0,0)}]
+  \node[anchor=south,font=\bfseries\small] at (3.10, 5.95) {(a) Amplitude-Damping Ratio $\Gamma_{\mathrm{EA}}(s)$};
+  % Axes: s in [0, 1.25] -> x = s * 4.8 (0..6.0); Gamma in [0.95, 1.20] -> y = (Gamma - 0.95) * 14.0 (0..3.50)
+  \draw[->,thick] (0,0) -- (6.35,0) node[below right,font=\footnotesize] {$s$};
+  \draw[->,thick] (0,0) -- (0,5.75);
+  \node[rotate=90,anchor=south,font=\footnotesize] at (-0.98,2.75) {Ratio $\Gamma_{\mathrm{EA}}(s)$};
+
+  % x ticks: 0, 1/2, 1/sqrt(2), 1
+  \draw (0.00, 0) -- (0.00, -0.10); \node[below,font=\scriptsize] at (0.00, -0.12) {$0$};
+  \draw (2.40, 0) -- (2.40, -0.10); \node[below,font=\scriptsize] at (2.40, -0.12) {$\tfrac{1}{2}$};
+  \draw (3.394, 0) -- (3.394, -0.10); \node[below,font=\scriptsize] at (3.394, -0.12) {$\tfrac{1}{\sqrt{2}}$};
+  \draw (4.80, 0) -- (4.80, -0.10); \node[below,font=\scriptsize] at (4.80, -0.12) {$1$};
+
+  % y ticks: 1.00, 1.05, 1.10, 1.15, 2/sqrt(3)
+  \foreach \yv/\lbl in {0.70/{$1.00$}, 1.40/{$1.05$}, 2.10/{$1.10$}, 2.80/{$1.15$}} {
+    \draw (0, \yv) -- (-0.10, \yv);
+    \node[left,font=\scriptsize] at (-0.12, \yv) {\lbl};
+  }
+  % Horizontal guide at Gamma = 1 (y=0.70) and peak 2/sqrt(3) = 1.15470 (y=2.866)
+  \draw[densely dotted,gray!70] (0, 0.70) -- (6.00, 0.70);
+  \draw[densely dotted,red!60] (0, 2.866) -- (6.00, 2.866);
+  \draw[densely dotted,blue!50] (2.40, 0) -- (2.40, 2.866);
+  \draw[densely dotted,orange!70] (3.394, 0) -- (3.394, 2.013);
+  \draw[densely dotted,teal!70] (4.80, 0) -- (4.80, 0.70);
+
+  % Phase III: s in [0, 1/sqrt(2)]: Gamma = 2*sqrt(1 - s^2)/(2 - s)
+  \draw[very thick,blue!75!black]
+    plot[domain=0.0:0.7071,samples=50] ({\x*4.8}, {(2*sqrt(1 - \x*\x)/(2 - \x) - 0.95)*14.0});
+  % Phase II: s in [1/sqrt(2), 1]: Gamma = 1/(s*(2 - s))
+  \draw[very thick,orange!85!black]
+    plot[domain=0.7071:1.0,samples=30] ({\x*4.8}, {(1/(\x*(2 - \x)) - 0.95)*14.0});
+  % Phase I: s in [1, 1.25]: Gamma = 1
+  \draw[very thick,teal!70!black] (4.80, 0.70) -- (6.00, 0.70);
+
+  \fill[red!75!black] (2.40, 2.866) circle (2.3pt);
+  \fill[orange!85!black] (3.394, 2.013) circle (2.2pt);
+  \fill[teal!70!black] (4.80, 0.70) circle (2.2pt);
+
+  % Legend strictly above y=3.15
+  \node[draw=gray!60,fill=white,rounded corners=2pt,inner sep=4pt,anchor=south west,font=\scriptsize] at (0.25, 3.25) {%
+    \renewcommand{\arraystretch}{1.42}%
+    \begin{tabular}{@{}c@{\hspace{5pt}}l@{}}
+      \tikz[baseline=-0.5ex]\draw[very thick,blue!75!black] (0,0) -- (0.45,0); & Phase~III ($s \le \tfrac{1}{\sqrt{2}}$): $\tfrac{2\sqrt{1-s^2}}{2-s}$ \\
+      \tikz[baseline=-0.5ex]\draw[very thick,orange!85!black] (0,0) -- (0.45,0); & Phase~II ($\tfrac{1}{\sqrt{2}} \le s \le 1$): $\tfrac{1}{s(2-s)}$ \\
+      \tikz[baseline=-0.5ex]\draw[very thick,teal!70!black] (0,0) -- (0.45,0); & Phase~I ($s \ge 1$): $\Gamma_{\mathrm{EA}} = 1$ \\
+      \tikz[baseline=-0.5ex]\fill[red!75!black] (0.22,0) circle (2pt); & Peak $\Gamma_{\mathrm{EA}}(\tfrac{1}{2}) = \tfrac{2}{\sqrt{3}} \approx 1.155$
+    \end{tabular}%
+  };
+\end{scope}
+
+% ===================== PANEL (b): Three-Tier Real < Complex <= Entangled (I_d vs W_d^+) =====================
+\begin{scope}[shift={(8.45,0)}]
+  \node[anchor=south,font=\bfseries\small] at (3.10, 5.95) {(b) Three-Tier Hierarchy ($\mathcal{I}_d$ vs.\ $\mathcal{W}_d^+$)};
+  % Axes: d in [2, 10] -> x = (d - 2) * 0.75 (0..6.0); Norm in [0.5, 2.0] -> y = (val - 0.5) * 2.20 (0..3.30)
+  \draw[->,thick] (0,0) -- (6.35,0) node[below right,font=\footnotesize] {$d$};
+  \draw[->,thick] (0,0) -- (0,5.75);
+  \node[rotate=90,anchor=south,font=\footnotesize] at (-0.98,2.75) {Norm $\|\mathcal{I}_d - \mathcal{W}_d^+\|$};
+
+  \foreach \dv/\xv in {2/0.00, 4/1.50, 6/3.00, 8/4.50, 10/6.00} {
+    \draw (\xv, 0) -- (\xv, -0.10);
+    \node[below,font=\scriptsize] at (\xv, -0.12) {$\dv$};
+  }
+  \foreach \yv/\lbl in {0.00/{$0.5$}, 1.10/{$1.0$}, 2.20/{$1.5$}, 3.30/{$2.0$}} {
+    \draw (0, \yv) -- (-0.10, \yv);
+    \node[left,font=\scriptsize] at (-0.12, \yv) {\lbl};
+  }
+  \draw[densely dotted,gray!70] (0, 3.30) -- (6.00, 3.30);
+
+  % Curve 1: Diamond norm 2*(d-1)*(d+2)/(d*(d+1))
+  \draw[very thick,blue!75!black]
+    plot[domain=2:10,samples=40] ({(\x - 2)*0.75}, {(2*(\x - 1)*(\x + 2)/(\x*(\x + 1)) - 0.5)*2.20});
+  % Curve 2: Complex 1->1 norm 2*d/(d+1)
+  \draw[very thick,red!75!black]
+    plot[domain=2:10,samples=40] ({(\x - 2)*0.75}, {(2*\x/(\x + 1) - 0.5)*2.20});
+  % Curve 3: Real 1->1 norm 2*(d-1)/(d+1)
+  \draw[very thick,teal!70!black,dashed]
+    plot[domain=2:10,samples=40] ({(\x - 2)*0.75}, {(2*(\x - 1)/(\x + 1) - 0.5)*2.20});
+
+  % Mark integer d = 2..10 dots
+  \foreach \dv in {2,3,4,5,6,7,8,9,10} {
+    \fill[blue!75!black] ({(\dv - 2)*0.75}, {(2*(\dv - 1)*(\dv + 2)/(\dv*(\dv + 1)) - 0.5)*2.20}) circle (1.7pt);
+    \fill[red!75!black] ({(\dv - 2)*0.75}, {(2*\dv/(\dv + 1) - 0.5)*2.20}) circle (1.7pt);
+    \fill[teal!70!black] ({(\dv - 2)*0.75}, {(2*(\dv - 1)/(\dv + 1) - 0.5)*2.20}) circle (1.7pt);
+  }
+
+  % Legend strictly above y=3.30
+  \node[draw=gray!60,fill=white,rounded corners=2pt,inner sep=4pt,anchor=south west,font=\scriptsize] at (0.25, 3.48) {%
+    \renewcommand{\arraystretch}{1.42}%
+    \begin{tabular}{@{}c@{\hspace{5pt}}l@{}}
+      \tikz[baseline=-0.5ex]\draw[very thick,blue!75!black] (0,0) -- (0.45,0); & Entangled $\|\cdot\|_\diamond = \tfrac{2(d-1)(d+2)}{d(d+1)}$ \\
+      \tikz[baseline=-0.5ex]\draw[very thick,red!75!black] (0,0) -- (0.45,0); & Complex $\|\cdot\|_{1\to 1}^{\CC} = \tfrac{2d}{d+1}$ \\
+      \tikz[baseline=-0.5ex]\draw[very thick,teal!70!black,dashed] (0,0) -- (0.45,0); & Real $\|\cdot\|_{1\to 1}^{\RR} = \tfrac{2(d-1)}{d+1}$
+    \end{tabular}%
+  };
+\end{scope}
+\end{tikzpicture}
+\caption{Exact channel-discrimination phase transitions and three-tier hierarchies. \textbf{(a)}~Universal entanglement-advantage ratio $\Gamma_{\mathrm{EA}}(s)$ for equal-prior multilevel amplitude damping across all dimensions $d \ge 2$ (Corollary~\ref{cor:ad-equal}): $C^1$-smooth transitions occur at $s_1 = 1$ (entangled probe detaches from $\ket{1}$) and $s_2 = 1/\sqrt{2}$ (unassisted probe detaches from $\ket{1}$), with universal peak $\Gamma_{\mathrm{EA}}(1/2) = 2/\sqrt{3}$. \textbf{(b)}~Exact three-tier hierarchy Real $<$ Complex $\le$ Entangled for $\mathcal{I}_d$ vs.\ $\mathcal{W}_d^+$ across $d = 2, \dots, 10$ (Corollary~\ref{cor:three-tier}): at $d = 2$ complex probes double real probes and match the diamond norm identically ($\frac{2}{3} < \frac{4}{3} = \frac{4}{3}$), while for $d \ge 3$ a strict entanglement gap emerges peaking at $\frac{1}{5}$ for $d \in \{4, 5\}$.}
+\label{fig:channel-disc}
+\end{figure}
+
+\section{Independent Verification Artifacts and Scope Boundary}\label{sec:verification}
+
+All quantitative pillars of Theorems~\ref{thm:ad}--\ref{thm:ucd} are backed by two independent verification artifacts in \url{https://github.com/lluiseriksson/quantum-channel-discrimination-geometry}:
+
+\begin{enumerate}\raggedright
+\item \textbf{Standalone Zero-Mathlib Lean 4.36.0 Formalization} (\code{lean/QuantumChannelDiscrimination.lean}, \code{lean/AuditAxioms.lean}):
+  Contains $25$ formally proved non-vacuous integer and natural algebraic/combinatorial theorems compiled with \code{-DwarningAsError=true}, zero \code{sorry}, zero external imports, and audited via {\footnotesize\texttt{\#print axioms}} to depend exclusively on Lean~4 core axioms:
+  \begin{itemize}\raggedright
+  \item \emph{Theorem~\ref{thm:ad} \& Corollary~\ref{cor:ad-equal} ($6$ theorems):} \code{ad_det_factorization}, \code{ad_discriminant_perfect_square}, \code{ad_watrous_dual_quadratic_closure}, \code{ad_equal_prior_ea_c1_tangency}, \code{ad_equal_prior_un_c1_tangency}, and \code{ad_universal_ratio_ceiling_two_over_sqrt3}.
+  \item \emph{Theorem~\ref{thm:covariant} \& Corollary~\ref{cor:three-tier} ($5$ theorems):} \code{covariant_2d_discriminant_identity}, \code{covariant_id_wp_imaginarity_gap}, \code{covariant_id_wp_entanglement_gap}, \code{covariant_id_wp_entanglement_gap_peak_d4_d5}, and \code{covariant_wh_entanglement_ratio_identity}.
+  \item \emph{Theorem~\ref{thm:multicopy} ($5$ theorems):} \code{wh_multicopy_parity_cancellation}, \code{odd_subset_power_gap_pos}, \code{wh_multicopy_strict_monotone_in_N}, \code{wh_multicopy_blind_guessing_threshold_identity}, and \code{wh_multicopy_strict_ea_gap}.
+  \item \emph{Theorem~\ref{thm:pauli} ($5$ theorems):} \code{pauli_qubit_walsh_inverse_identity}, \code{pauli_qubit_universal_ceiling_three_halves}, \code{pauli_qubit_ceiling_tightness_isotropic}, \code{symplectic_bent_pauli_counts}, and \code{depolarizing_vs_symplectic_bent_separation}.
+  \item \emph{Theorem~\ref{thm:ucd} ($4$ theorems):} \code{ucd_wh_double_helstrom_boost}, \code{ucd_id_wp_three_tier_strict}, \code{ucd_depolarizing_exact_ratio}, and \code{chernoff_depolarizing_strict_separation}.
+  \end{itemize}
+\item \textbf{Zero-Float Symbolic and Matrix Suite} (\code{scripts/verify_quantum_channel_discrimination.py}, \code{tests/test_quantum_channel_discrimination.py}):
+  Six \code{pytest} modules using exact rational, algebraic, and symbolic \code{SymPy} arithmetic exclusively, enforced by a static AST audit (\code{ZERO_FLOAT_AST_CLEAN}):
+  \begin{itemize}\raggedright
+  \item Explicit $4\times 4$ ($d = 2$) and $9\times 9$ ($d = 3$) primal--dual Watrous SDP matrix closures for Theorem~\ref{thm:ad} across Phase~I, Phase~II equal-prior peak ($2/\sqrt{3}$), asymmetric prior blind-guessing breakthrough ($c_{10} c_{11} > 0$), and exact symbolic $C^1$ jumps;
+  \item Explicit $d = 2, 3, 4$ real, maximally imaginary, and maximally entangled matrix checks for $\mathcal{I}_d$ vs.\ $\mathcal{W}_d^\pm$;
+  \item Explicit odd-subset global-transpose matrix positivity and exact trace norms on $4\times 4$ Bell states, $8\times 8$ $3$-qubit GHZ/W states, and $9\times 9$ $2$-qutrit maximally entangled states plus the blind-guessing threshold $q_c(3, 2) = 1/5$;
+  \item Exact $1$-qubit Pauli Walsh--Hadamard ceiling checks and explicit $16\times 16$ Choi operator identity verifying the $10$-symmetric / $6$-antisymmetric $2$-qubit symplectic-bent Pauli realization of $\mathcal{W}_4^\pm$;
+  \item Exact $d = 2, 3, 4$ UCD POVMs and pure--mixed Quantum Chernoff exponents across all four channel families.
+  \end{itemize}
+\end{enumerate}
+
+\subsection*{Scope Boundary and Open Problems}
+
+Our exact formulas cover uniform-rate multilevel amplitude-damping channels, the full $O(d)$-covariant simplex, $N$-copy parallel Werner--Holevo discrimination, $1$-qubit and symplectic-bent $n$-qubit Pauli channels, and single-shot UCD/Chernoff comparisons. Four natural open directions remain:
+\begin{enumerate}
+\item \textbf{Generalized (finite-temperature) amplitude damping:} Extending Theorem~\ref{thm:ad}'s rank-2 Watrous SDP closure to nonzero thermal population $N_{\mathrm{th}} \in (0, 1)$ (where $K_2, K_3$ break the zero-temperature ground-state absorption structure) remains open.
+\item \textbf{Adaptive no-ancilla $N$-copy Werner--Holevo discrimination:} Theorem~\ref{thm:multicopy} rules out parallel multipartite input-entanglement advantage without ancilla; determining whether adaptive intermediate operations without a persistent ancilla can beat $2(1 - (\frac{d-1}{d+1})^N)$ remains open.
+\item \textbf{Sharp universal $\Gamma_{\mathrm{EA}}$ ceiling over all $n$-qubit Pauli channels ($n \ge 2$):} While Theorem~\ref{thm:pauli} proves $\Gamma_{\mathrm{EA}} \le 3/2$ for $n = 1$ and constructs symplectic-bent pairs achieving $\frac{2^n + 1}{2}$, determining whether $\frac{2^n + 1}{2}$ is the exact global maximum over all $n$-qubit Pauli channel pairs for $n \ge 2$ remains open.
+\item \textbf{Nonuniform multilevel amplitude damping:} Extending Theorem~\ref{thm:ad} to $d$-level channels with distinct decay rates $\gamma_{1,i} \neq \gamma_{1,j}$ across excited levels is an inviting open direction.
+\end{enumerate}
+
+\section*{Acknowledgments and AI-Assistance Disclosure}
+
+The author thanks the open-source Lean~4 and SymPy communities for verification tooling. Computational exploration, Lean~4 formalization drafting, zero-float symbolic verification scripting, and manuscript typesetting were assisted by Google Antigravity, with all mathematical statements, proofs, and verification artifacts audited and approved by the author.
+
+\begin{thebibliography}{99}
+
+\bibitem{Audenaert2007}
+K.~M.~R.~Audenaert, J.~Calsamiglia, R.~Mu\~noz-Tapia, E.~Bagan, Ll.~Masanes, A.~Ac\'in, and F.~Verstraete,
+\emph{Discriminating states: the quantum Chernoff bound},
+Phys.\ Rev.\ Lett.\ \textbf{98}, 160501 (2007).
+
+\bibitem{Chefles1998}
+A.~Chefles,
+\emph{Unambiguous discrimination between linearly independent quantum states},
+Phys.\ Lett.\ A \textbf{239}, 339--347 (1998).
+
+\bibitem{Duan2009}
+R.~Duan, Y.~Feng, and M.~Ying,
+\emph{Perfect distinguishability of quantum operations},
+Phys.\ Rev.\ Lett.\ \textbf{103}, 210501 (2009).
+
+\bibitem{Harrow2010}
+A.~W.~Harrow, A.~Hassidim, D.~W.~Leung, and J.~Watrous,
+\emph{Adaptive versus nonadaptive strategies for quantum channel discrimination},
+Phys.\ Rev.\ A \textbf{81}, 032339 (2010).
+
+\bibitem{KatariyaWilde2021}
+V.~Katariya and M.~M.~Wilde,
+\emph{Evaluating the advantage of adaptive strategies for quantum channel distinguishability},
+Phys.\ Rev.\ A \textbf{104}, 052406 (2021).
+
+\bibitem{Kitaev1997}
+A.~Yu.~Kitaev,
+\emph{Quantum computations: algorithms and error correction},
+Russian Math.\ Surveys \textbf{52}, 1191--1249 (1997).
+
+\bibitem{PianiWatrous2009}
+M.~Piani and J.~Watrous,
+\emph{All entangled states are useful for channel discrimination},
+Phys.\ Rev.\ Lett.\ \textbf{102}, 250501 (2009).
+
+\bibitem{Pirandola2019}
+S.~Pirandola, R.~Laurenza, C.~Lupo, and J.~L.~Pereira,
+\emph{Fundamental limits to quantum channel discrimination},
+npj Quantum Inf.\ \textbf{5}, 50 (2019).
+
+\bibitem{RexitiMancini2021}
+M.~Rexiti and S.~Mancini,
+\emph{Discriminating qubit amplitude damping channels},
+J.\ Phys.\ A: Math.\ Theor.\ \textbf{54}, 165303 (2021).
+
+\bibitem{Sacchi2005}
+M.~F.~Sacchi,
+\emph{Optimal discrimination of quantum operations},
+Phys.\ Rev.\ A \textbf{71}, 062340 (2005).
+
+\bibitem{WangYing2006}
+G.~Wang and M.~Ying,
+\emph{Unambiguous discrimination among quantum operations},
+Phys.\ Rev.\ A \textbf{73}, 042301 (2006).
+
+\bibitem{Watrous2005}
+J.~Watrous,
+\emph{Notes on super-operator norms induced by Schatten norms},
+Quantum Inf.\ Comput.\ \textbf{5}, 58--68 (2005).
+
+\bibitem{Watrous2009}
+J.~Watrous,
+\emph{Semidefinite programs for completely bounded norms},
+Theory Comput.\ \textbf{5}, 217--238 (2009).
+
+\bibitem{Watrous2018}
+J.~Watrous,
+\emph{The Theory of Quantum Information},
+Cambridge University Press (2018).
+
+\end{thebibliography}
+
+\end{document}
