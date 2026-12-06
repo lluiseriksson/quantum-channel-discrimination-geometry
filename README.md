@@ -32,14 +32,14 @@ We establish five exact, non-asymptotic all-$d$, all-$N$, all-prior theorems cha
    For every qubit Pauli channel pair $(\Phi_{\vec{p}}, \Phi_{\vec{q}})$, $\|\Phi_{\vec{p}} - \Phi_{\vec{q}}\|_{1 \to 1} = \|\hat{\delta}\|_\infty$ and $\|\Phi_{\vec{p}} - \Phi_{\vec{q}}\|_\diamond = \|\vec{\delta}\|_1$, establishing the universal sharp ceiling $\Gamma_{\mathrm{EA}} \le \frac{3}{2}$ (tight iff $|\lambda_x| = |\lambda_y| = |\lambda_z|$). For all $n$-qubit systems ($d = 2^n$), $\mathcal{W}_{2^n}^\pm$ are exact symplectic-bent Pauli channels ($\frac{d(d\pm 1)}{2}$ symmetric/antisymmetric Paulis) achieving $\Gamma_{\mathrm{EA}} = \frac{2^n + 1}{2}$, strictly separating from depolarizing channels ($1 + \frac{1}{d}$) for all $n \ge 2$.
 
 5. **Theorem 6.1 (All-$d$ Unambiguous Channel Discrimination & Quantum Chernoff Separations):**
-   Exact closed-form $P_{\mathrm{UD}}^{\mathbb{R}}$, $P_{\mathrm{UD}}^{\mathbb{C}}$, $P_{\mathrm{UD}}^{\mathrm{EA}}$ and Quantum Chernoff exponents $\xi_Q^{\mathrm{un}}$ vs. $\xi_Q^{\mathrm{EA}}$ across $(\mathcal{W}_d^-, \mathcal{W}_d^+)$ (exact $(d+1)\times$ unambiguous boost—double the Helstrom boost), $(\mathcal{I}_d, \mathcal{W}_d^+)$ (3-tier unambiguous hierarchy), $(\mathcal{I}_d, \mathcal{D}_p)$ (exact $(d+1)/d$ UCD boost and strict Chernoff separation), and $(\mathcal{A}_0^{(d)}, \mathcal{A}_\gamma^{(d)})$ (zero UCD entanglement advantage: $P_{\mathrm{UD}}^{\mathrm{EA}} = P_{\mathrm{UD}}^{\mathrm{un}} = \frac{\gamma}{2}$).
+   Exact closed-form $P_{\mathrm{UD}}^{\mathbb{R}}$, $P_{\mathrm{UD}}^{\mathbb{C}}$, $P_{\mathrm{UD}}^{\mathrm{EA}}$ and Quantum Chernoff exponents $\xi_Q^{\mathrm{un}}$ vs. $\xi_Q^{\mathrm{EA}}$ across $(\mathcal{W}_d^-, \mathcal{W}_d^+)$ (exact $(d+1)\times$ unambiguous boost—double the Helstrom boost), $(\mathcal{I}_d, \mathcal{W}_d^+)$ (3-tier unambiguous hierarchy), $(\mathcal{I}_d, \mathcal{D}_p)$ (exact $(d+1)/d$ UCD boost and strict Chernoff separation), and $(\mathcal{A}_0^{(d)}, \mathcal{A}_\gamma^{(d)})$ (zero Quantum Chernoff entanglement advantage $\xi_Q^{\mathrm{un}} = \xi_Q^{\mathrm{EA}} = -\ln(1-\gamma)$, paired with an exact $C^1$-smooth **Tribonacci UCD phase transition** at $\gamma_* = 1 - a_*^2 \approx 0.704402$ where $a_*^3 + a_*^2 + a_* = 1$: $P_{\mathrm{UD}}^{\mathrm{EA}} = \gamma/2$ on $(0, \gamma_*]$ and $\frac{1+a+a^2 - a\sqrt{a^2+2a+2}}{(1+a)^2}$ on $[\gamma_*, 1]$).
 
 ---
 
 ## Independent Verification Artifacts
 
 ### 1. Zero-Mathlib Lean 4.36.0 Formalization (`lean/`)
-- `lean/QuantumChannelDiscrimination.lean` & `lean/AuditAxioms.lean`: **25** standalone non-vacuous integer/natural algebraic and combinatorial theorems (`-DwarningAsError=true`, `0 sorry`, 100% audited via `#print axioms` to depend on Lean 4 core axioms only).
+- `lean/QuantumChannelDiscrimination.lean` & `lean/AuditAxioms.lean`: **26** standalone non-vacuous integer/natural algebraic and combinatorial theorems (`-DwarningAsError=true`, `0 sorry`, 100% audited via `#print axioms` to depend on Lean 4 core axioms only).
 
 ```bash
 cd lean

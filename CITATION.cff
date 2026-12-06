@@ -6,7 +6,7 @@ authors:
     given-names: Lluis
     affiliation: "Independent Researcher, Östersund, Sweden"
     email: editor@airr.science
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-06"
 license: MIT
 repository-code: "https://github.com/lluiseriksson/quantum-channel-discrimination-geometry"

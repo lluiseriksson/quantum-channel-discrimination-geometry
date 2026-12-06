@@ -25,3 +25,4 @@ import QuantumChannelDiscrimination
 #print axioms QuantumChannelDiscrimination.ucd_id_wp_three_tier_strict
 #print axioms QuantumChannelDiscrimination.ucd_depolarizing_exact_ratio
 #print axioms QuantumChannelDiscrimination.chernoff_depolarizing_strict_separation
+#print axioms QuantumChannelDiscrimination.ucd_ad_tribonacci_factorization
